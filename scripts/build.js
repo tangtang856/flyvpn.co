@@ -320,7 +320,7 @@ function generateHome() {
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">2026 中文机场综合排行榜 Top 10</h2>
+            <h2 class="section-title">2026 中文机场综合排行榜</h2>
             <p class="section-subtitle">依据专线品质（30%）、晚高峰表现（25%）、解锁能力（20%）、性价比（15%）公开加权测算</p>
           </div>
           <a href="${rel(currentFile, 'ranking/overall.html')}" class="view-all-link">查看完整排行榜细则 →</a>
@@ -597,7 +597,7 @@ function generateHome() {
       },
       {
         "@type": "ItemList",
-        "name": "2026 稳定好用梯子与机场综合排行榜 Top 10",
+        "name": "2026 稳定好用梯子与机场综合排行榜",
         "itemListElement": contentData.rankings.overall.list.map((item, idx) => {
           const a = airports.find(air => air.id === item.id);
           return {

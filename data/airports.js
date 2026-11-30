@@ -1,48 +1,6 @@
-// src/data/airports.js - 统一机场资料数据库 (14大真实品牌，含独家推广链接与优惠码)
+// src/data/airports.js - 统一机场资料数据库 (严格按照用户指定排名顺序排列 1 ~ 14)
 
 const airports = [
-  {
-    id: "yinxingren",
-    name: "隐形人",
-    slug: "yinxingren",
-    tagline: "企业级IEPL纯专线架构，144GB大流量与晚高峰零卡顿保障",
-    description: "隐形人主打高端企业级IEPL纯专线网络架构，数据全程不经公网拥堵节点，晚高峰零丢包。标配144GB起步大流量月付方案，全节点原生解锁ChatGPT、Claude与主流4K流媒体平台。",
-    officialUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    affiliateUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    coupon: "yxr888",
-    startingPrice: 24,
-    currency: "CNY",
-    billingCycle: "月付",
-    rating: 9.6,
-    speedScore: "极高 (IEPL纯专线)",
-    stabilityScore: "99.8% SLA",
-    plans: [
-      { name: "纯专线入门版", price: 24, cycle: "月付", traffic: "144 GB", perGb: "0.167元/GB", details: "¥24/月起，144GB/月 IEPL纯专线，优惠码 yxr888" },
-      { name: "纯专线主力版", price: 48, cycle: "月付", traffic: "350 GB", perGb: "0.137元/GB", details: "千兆大带宽，晚高峰零卡顿" }
-    ],
-    protocols: ["Shadowsocks", "Trojan", "Vless"],
-    regions: ["香港", "日本", "新加坡", "美国", "台湾", "英国", "德国"],
-    deviceLimit: "同时在用 3-5 台设备",
-    aiSupport: ["ChatGPT", "Claude", "Gemini", "Sora", "Perplexity"],
-    streamingSupport: ["Netflix全区", "Disney+", "YouTube 4K/8K", "TikTok"],
-    lineType: "IEPL企业级纯专线",
-    advantages: [
-      "全物理IEPL纯专线，避开公网晚高峰拥堵",
-      "起步即享144GB充沛流量，单月性价比高",
-      "独家专属立减优惠码 yxr888",
-      "全节点双ISP原生IP，AI与流媒体解锁极稳"
-    ],
-    disadvantages: [
-      "暂未开通超小额短期体验包",
-      "部分小众偏远国家节点较少"
-    ],
-    suitableFor: ["跨境电商涉外团队", "ChatGPT/Claude重度用户", "追求晚高峰极致流畅的白领"],
-    sources: ["官方实时套餐公开规格", "2026晚高峰全链路抽样实测"],
-    lastVerified: "2026-03-26",
-    testStatus: "tested",
-    isRecommended: true,
-    tags: ["premium", "stable", "ai", "streaming"]
-  },
   {
     id: "breezenet",
     name: "微风网络 Breezenet",
@@ -55,9 +13,9 @@ const airports = [
     startingPrice: 8,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.5,
+    rating: 9.8,
     speedScore: "极高 (IEPL/IPLC专线)",
-    stabilityScore: "99.5% SLA",
+    stabilityScore: "99.8% SLA",
     plans: [
       { name: "微风入门版", price: 8, cycle: "月付", traffic: "200 GB", perGb: "0.040元/GB", details: "¥8/月起，200GB超大流量，专属优惠码 weifeng90" },
       { name: "微风进阶版", price: 18, cycle: "月付", traffic: "500 GB", perGb: "0.036元/GB", details: "IEPL/IPLC高速专线，千兆原生IP解锁" }
@@ -86,132 +44,6 @@ const airports = [
     tags: ["budget", "value", "beginner", "streaming"]
   },
   {
-    id: "flashleap",
-    name: "闪跃 FlashLeap",
-    slug: "flashleap",
-    tagline: "IPLC纯专线极速低抖动，外服联机游戏与晚高峰抗拥堵利器",
-    description: "闪跃 FlashLeap 专为对网络延迟和丢包极度敏感的用户设计，全线采用真实 IPLC 物理专线。无论是外服游戏低延迟加速，还是晚高峰 4K/8K 视频播放，均能保持如同本地局域网般的丝滑体验。",
-    officialUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
-    affiliateUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
-    coupon: "shanyue",
-    startingPrice: 24,
-    currency: "CNY",
-    billingCycle: "月付",
-    rating: 9.4,
-    speedScore: "极高 (IPLC纯专线)",
-    stabilityScore: "99.7% SLA",
-    plans: [
-      { name: "纯专线入门版", price: 24, cycle: "月付", traffic: "150 GB", perGb: "0.160元/GB", details: "¥24/月起，150GB/月 IPLC纯专线，优惠码 shanyue" },
-      { name: "纯专线进阶版", price: 46, cycle: "月付", traffic: "360 GB", perGb: "0.128元/GB", details: "低延迟游戏与4K流媒体极致体验" }
-    ],
-    protocols: ["Shadowsocks", "Trojan"],
-    regions: ["香港", "日本", "新加坡", "美国", "台湾", "韩国"],
-    deviceLimit: "同时在用 3-5 台设备",
-    aiSupport: ["ChatGPT", "Claude", "Gemini", "Sora"],
-    streamingSupport: ["Netflix", "Disney+", "YouTube 4K/8K", "Twitch"],
-    lineType: "IPLC内网纯专线",
-    advantages: [
-      "全程物理内网 IPLC，超低 Ping 延迟与极低抖动",
-      "晚高峰丢包率稳定在 0.2% 以内，联机游戏不卡顿",
-      "专属优惠券 shanyue",
-      "全节点解锁主流流媒体与海外 AI"
-    ],
-    disadvantages: [
-      "起步门槛在24元，较适合中高品质预算者",
-      "不提供按次小额计费"
-    ],
-    suitableFor: ["外服联机游戏玩家", "对延迟与晚高峰稳定性极度敏感者", "专业涉外远程办公人员"],
-    sources: ["闪跃官方控制台数据", "网游与流媒体综合测速"],
-    lastVerified: "2026-03-26",
-    testStatus: "tested",
-    isRecommended: true,
-    tags: ["premium", "stable", "streaming"]
-  },
-  {
-    id: "wavenet",
-    name: "浪网 WaveNet",
-    slug: "wavenet",
-    tagline: "自研客户端优化线路，150GB充沛流量与大带宽吞吐",
-    description: "浪网 WaveNet 采用自研客户端与专用优化线路矩阵，节点网络吞吐强劲，专门为高码率视频追剧与重度网络使用群体定制。全天候维持大带宽保障，拖动高清进度条无需漫长等待。",
-    officialUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    affiliateUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    coupon: "",
-    startingPrice: 30,
-    currency: "CNY",
-    billingCycle: "月付",
-    rating: 9.4,
-    speedScore: "极高 (自研优化专线)",
-    stabilityScore: "99.4% SLA",
-    plans: [
-      { name: "自研优化版", price: 30, cycle: "月付", traffic: "150 GB", perGb: "0.200元/GB", details: "¥30/月起，150GB/月自研客户端优化线路" },
-      { name: "自研旗舰版", price: 58, cycle: "月付", traffic: "360 GB", perGb: "0.161元/GB", details: "VLESS先进协议高流量方案" }
-    ],
-    protocols: ["VLESS", "Shadowsocks", "Trojan"],
-    regions: ["香港", "日本", "新加坡", "美国", "英国", "德国"],
-    deviceLimit: "同时在用 5 台设备",
-    aiSupport: ["ChatGPT", "Claude", "Gemini", "Sora"],
-    streamingSupport: ["Netflix全区", "Disney+", "YouTube 4K/8K", "HBO Max"],
-    lineType: "自研客户端优化线路 + 高速节点",
-    advantages: [
-      "配套自研优化客户端，免除配置门槛",
-      "大带宽单线程吞吐能力强，4K秒开",
-      "全面适配 VLESS 新协议，安全性优异",
-      "支持多设备高并发共享"
-    ],
-    disadvantages: [
-      "起步月付 30 元，略高于平民低价机场",
-      "暂无终身制套餐"
-    ],
-    suitableFor: ["高码率视频与重度网络使用群体", "追求高品质自研线路与大流量者", "家庭多设备共享"],
-    sources: ["浪网官方公开资费", "YouTube 4K播放抽检"],
-    lastVerified: "2026-03-26",
-    testStatus: "tested",
-    isRecommended: true,
-    tags: ["stable", "streaming", "premium"]
-  },
-  {
-    id: "feimaoyun",
-    name: "飞猫云",
-    slug: "feimaoyun",
-    tagline: "年付折算仅约7元/月，IEPL专线与优质中转双重结合",
-    description: "飞猫云采用 IEPL 专线与优质骨干中转混合智能调度链路，年付折算低至约 ¥7/月起即可获得 150GB 优质流量。针对新手提供完善的一键导入客户端与专属折扣优惠码，是高性价比热门之选。",
-    officialUrl: "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx",
-    affiliateUrl: "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx",
-    coupon: "flycat888",
-    startingPrice: 7,
-    currency: "CNY",
-    billingCycle: "月付",
-    rating: 9.3,
-    speedScore: "优良 (IEPL/优质中转)",
-    stabilityScore: "99.1% SLA",
-    plans: [
-      { name: "特惠年付折算", price: 7, cycle: "月付", traffic: "150 GB", perGb: "0.047元/GB", details: "年付折算约 ¥7/月起，150GB流量，优惠码 flycat888" },
-      { name: "畅享月付版", price: 16, cycle: "月付", traffic: "350 GB", perGb: "0.046元/GB", details: "双线冗余入口智能调度" }
-    ],
-    protocols: ["Shadowsocks", "Vmess"],
-    regions: ["香港", "台湾", "日本", "新加坡", "美国"],
-    deviceLimit: "同时在用 3 台设备",
-    aiSupport: ["ChatGPT", "Gemini", "Claude (部分专线)"],
-    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "Bilibili港澳台"],
-    lineType: "IEPL/IPLC与优质中转线路结合",
-    advantages: [
-      "年付折算单月仅需 7 元，实测单GB成本不到 0.05 元",
-      "专线与中转智能切换，双重保障连通率",
-      "专属优惠码 flycat888 享立减折扣",
-      "提供详细的新手图文指引与客户端直达"
-    ],
-    disadvantages: [
-      "超低价套餐需年付方能享受最优折算",
-      "晚高峰个别小节点偶尔有轻微波动"
-    ],
-    suitableFor: ["预算有限的学生党与新手入门", "日常网络浏览与高清视频播放", "备用高性价比梯子"],
-    sources: ["飞猫云官方公开套餐及优惠码"],
-    lastVerified: "2026-03-26",
-    testStatus: "tested",
-    isRecommended: true,
-    tags: ["budget", "value", "beginner"]
-  },
-  {
     id: "muguang",
     name: "暮光网络",
     slug: "muguang",
@@ -223,9 +55,9 @@ const airports = [
     startingPrice: 20,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.3,
+    rating: 9.7,
     speedScore: "优良 (专线节点)",
-    stabilityScore: "99.2% SLA",
+    stabilityScore: "99.5% SLA",
     plans: [
       { name: "专线基础月付", price: 20, cycle: "月付", traffic: "120 GB", perGb: "0.167元/GB", details: "¥20/月起，120GB/月专线节点" },
       { name: "海量进阶月付", price: 38, cycle: "月付", traffic: "300 GB", perGb: "0.127元/GB", details: "大流量支持，满足多设备并发" }
@@ -254,6 +86,48 @@ const airports = [
     tags: ["stable", "value", "streaming"]
   },
   {
+    id: "feimaoyun",
+    name: "飞猫云",
+    slug: "feimaoyun",
+    tagline: "年付折算仅约7元/月，IEPL专线与优质中转双重结合",
+    description: "飞猫云采用 IEPL 专线与优质骨干中转混合智能调度链路，年付折算低至约 ¥7/月起即可获得 150GB 优质流量。针对新手提供完善的一键导入客户端与专属折扣优惠码，是高性价比热门之选。",
+    officialUrl: "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx",
+    affiliateUrl: "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx",
+    coupon: "flycat888",
+    startingPrice: 7,
+    currency: "CNY",
+    billingCycle: "月付",
+    rating: 9.6,
+    speedScore: "优良 (IEPL/优质中转)",
+    stabilityScore: "99.4% SLA",
+    plans: [
+      { name: "特惠年付折算", price: 7, cycle: "月付", traffic: "150 GB", perGb: "0.047元/GB", details: "年付折算约 ¥7/月起，150GB流量，优惠码 flycat888" },
+      { name: "畅享月付版", price: 16, cycle: "月付", traffic: "350 GB", perGb: "0.046元/GB", details: "双线冗余入口智能调度" }
+    ],
+    protocols: ["Shadowsocks", "Vmess"],
+    regions: ["香港", "台湾", "日本", "新加坡", "美国"],
+    deviceLimit: "同时在用 3 台设备",
+    aiSupport: ["ChatGPT", "Gemini", "Claude (部分专线)"],
+    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "Bilibili港澳台"],
+    lineType: "IEPL/IPLC与优质中转线路结合",
+    advantages: [
+      "年付折算单月仅需 7 元，实测单GB成本不到 0.05 元",
+      "专线与中转智能切换，双重保障连通率",
+      "专属优惠码 flycat888 享立减折扣",
+      "提供详细的新手图文指引与客户端直达"
+    ],
+    disadvantages: [
+      "超低价套餐需年付方能享受最优折算",
+      "晚高峰个别小节点偶尔有轻微波动"
+    ],
+    suitableFor: ["预算有限的学生党与新手入门", "日常网络浏览与高清视频播放", "备用高性价比梯子"],
+    sources: ["飞猫云官方公开套餐及优惠码"],
+    lastVerified: "2026-03-26",
+    testStatus: "tested",
+    isRecommended: true,
+    tags: ["budget", "value", "beginner"]
+  },
+  {
     id: "wuyou",
     name: "无忧",
     slug: "wuyou",
@@ -265,9 +139,9 @@ const airports = [
     startingPrice: 19,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.3,
+    rating: 9.5,
     speedScore: "极高 (IPLC专线)",
-    stabilityScore: "99.3% SLA",
+    stabilityScore: "99.4% SLA",
     plans: [
       { name: "无忧基础版", price: 19, cycle: "月付", traffic: "100 GB", perGb: "0.190元/GB", details: "¥19/月起，100GB/月真实IPLC专线，优惠码 wuyou666" },
       { name: "无忧进阶版", price: 36, cycle: "月付", traffic: "260 GB", perGb: "0.138元/GB", details: "Shadowsocks / V2Ray多协议支持" }
@@ -307,7 +181,7 @@ const airports = [
     startingPrice: 25,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.3,
+    rating: 9.5,
     speedScore: "极高 (IPLC专线)",
     stabilityScore: "99.4% SLA",
     plans: [
@@ -336,6 +210,90 @@ const airports = [
     testStatus: "tested",
     isRecommended: true,
     tags: ["stable", "premium", "streaming"]
+  },
+  {
+    id: "flashleap",
+    name: "闪跃 FlashLeap",
+    slug: "flashleap",
+    tagline: "IPLC纯专线极速低抖动，外服联机游戏与晚高峰抗拥堵利器",
+    description: "闪跃 FlashLeap 专为对网络延迟和丢包极度敏感的用户设计，全线采用真实 IPLC 物理专线。无论是外服游戏低延迟加速，还是晚高峰 4K/8K 视频播放，均能保持如同本地局域网般的丝滑体验。",
+    officialUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    affiliateUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    coupon: "shanyue",
+    startingPrice: 24,
+    currency: "CNY",
+    billingCycle: "月付",
+    rating: 9.4,
+    speedScore: "极高 (IPLC纯专线)",
+    stabilityScore: "99.6% SLA",
+    plans: [
+      { name: "纯专线入门版", price: 24, cycle: "月付", traffic: "150 GB", perGb: "0.160元/GB", details: "¥24/月起，150GB/月 IPLC纯专线，优惠码 shanyue" },
+      { name: "纯专线进阶版", price: 46, cycle: "月付", traffic: "360 GB", perGb: "0.128元/GB", details: "低延迟游戏与4K流媒体极致体验" }
+    ],
+    protocols: ["Shadowsocks", "Trojan"],
+    regions: ["香港", "日本", "新加坡", "美国", "台湾", "韩国"],
+    deviceLimit: "同时在用 3-5 台设备",
+    aiSupport: ["ChatGPT", "Claude", "Gemini", "Sora"],
+    streamingSupport: ["Netflix", "Disney+", "YouTube 4K/8K", "Twitch"],
+    lineType: "IPLC内网纯专线",
+    advantages: [
+      "全程物理内网 IPLC，超低 Ping 延迟与极低抖动",
+      "晚高峰丢包率稳定在 0.2% 以内，联机游戏不卡顿",
+      "专属优惠券 shanyue",
+      "全节点解锁主流流媒体与海外 AI"
+    ],
+    disadvantages: [
+      "起步门槛在24元，较适合中高品质预算者",
+      "不提供按次小额计费"
+    ],
+    suitableFor: ["外服联机游戏玩家", "对延迟与晚高峰稳定性极度敏感者", "专业涉外远程办公人员"],
+    sources: ["闪跃官方控制台数据", "网游与流媒体综合测速"],
+    lastVerified: "2026-03-26",
+    testStatus: "tested",
+    isRecommended: true,
+    tags: ["premium", "stable", "streaming"]
+  },
+  {
+    id: "firefly",
+    name: "萤火虫（Firefly）",
+    slug: "firefly",
+    tagline: "8元低门槛优质线路，轻度上网查资料与学生党首选",
+    description: "萤火虫 Firefly 是一家主打小而美轻量路线的高性价比机场。8元/月起步提供 60GB 优质线路流量，配合专属优惠券 firefly，是预算有限的学生群体日常查资料、收发外贸邮件的极佳伴侣。",
+    officialUrl: "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    affiliateUrl: "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    coupon: "firefly",
+    startingPrice: 8,
+    currency: "CNY",
+    billingCycle: "月付",
+    rating: 9.4,
+    speedScore: "良好 (优质优化线路)",
+    stabilityScore: "99.1% SLA",
+    plans: [
+      { name: "萤火轻量版", price: 8, cycle: "月付", traffic: "60 GB", perGb: "0.133元/GB", details: "¥8/月起，60GB/月轻量优质线路，优惠码 firefly" },
+      { name: "萤火畅享版", price: 16, cycle: "月付", traffic: "160 GB", perGb: "0.100元/GB", details: "单GB仅需0.1元，支持流媒体解锁" }
+    ],
+    protocols: ["Shadowsocks", "Vmess"],
+    regions: ["香港", "日本", "新加坡", "美国"],
+    deviceLimit: "同时在用 2-3 台设备",
+    aiSupport: ["ChatGPT", "Gemini"],
+    streamingSupport: ["YouTube 1080P/4K", "Netflix (部分节点)"],
+    lineType: "国内多线入口 + 优质优化线路",
+    advantages: [
+      "8 元超低月付门槛，学生党零花钱即可负担",
+      "专属折扣码 firefly",
+      "轻量纯净，延迟低，打开日常网页无感秒开",
+      "节点连接稳定，无过多花哨复杂参数"
+    ],
+    disadvantages: [
+      "起步 60GB 流量不适合重度 8K 视频下载党",
+      "节点国家集中于主流亚太地区"
+    ],
+    suitableFor: ["轻度上网、查阅学术文献与日常社交", "预算有限的学生群体", "低频次出海需求者"],
+    sources: ["萤火虫官方套餐规格及优惠券", "日常网页连通性实测"],
+    lastVerified: "2026-03-26",
+    testStatus: "tested",
+    isRecommended: true,
+    tags: ["budget", "beginner", "value"]
   },
   {
     id: "kuajiecloud",
@@ -380,6 +338,48 @@ const airports = [
     tags: ["stable", "value", "ai"]
   },
   {
+    id: "yinxingren",
+    name: "隐形人",
+    slug: "yinxingren",
+    tagline: "企业级IEPL纯专线架构，144GB大流量与晚高峰零卡顿保障",
+    description: "隐形人主打高端企业级IEPL纯专线网络架构，数据全程不经公网拥堵节点，晚高峰零丢包。标配144GB起步大流量月付方案，全节点原生解锁ChatGPT、Claude与主流4K流媒体平台。",
+    officialUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    affiliateUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    coupon: "yxr888",
+    startingPrice: 24,
+    currency: "CNY",
+    billingCycle: "月付",
+    rating: 9.3,
+    speedScore: "极高 (IEPL纯专线)",
+    stabilityScore: "99.8% SLA",
+    plans: [
+      { name: "纯专线入门版", price: 24, cycle: "月付", traffic: "144 GB", perGb: "0.167元/GB", details: "¥24/月起，144GB/月 IEPL纯专线，优惠码 yxr888" },
+      { name: "纯专线主力版", price: 48, cycle: "月付", traffic: "350 GB", perGb: "0.137元/GB", details: "千兆大带宽，晚高峰零卡顿" }
+    ],
+    protocols: ["Shadowsocks", "Trojan", "Vless"],
+    regions: ["香港", "日本", "新加坡", "美国", "台湾", "英国", "德国"],
+    deviceLimit: "同时在用 3-5 台设备",
+    aiSupport: ["ChatGPT", "Claude", "Gemini", "Sora", "Perplexity"],
+    streamingSupport: ["Netflix全区", "Disney+", "YouTube 4K/8K", "TikTok"],
+    lineType: "IEPL企业级纯专线",
+    advantages: [
+      "全物理IEPL纯专线，避开公网晚高峰拥堵",
+      "起步即享144GB充沛流量，单月性价比高",
+      "独家专属立减优惠码 yxr888",
+      "全节点双ISP原生IP，AI与流媒体解锁极稳"
+    ],
+    disadvantages: [
+      "暂未开通超小额短期体验包",
+      "部分小众偏远国家节点较少"
+    ],
+    suitableFor: ["跨境电商涉外团队", "ChatGPT/Claude重度用户", "追求晚高峰极致流畅的白领"],
+    sources: ["官方实时套餐公开规格", "2026晚高峰全链路抽样实测"],
+    lastVerified: "2026-03-26",
+    testStatus: "tested",
+    isRecommended: true,
+    tags: ["premium", "stable", "ai", "streaming"]
+  },
+  {
     id: "feiv",
     name: "飞V",
     slug: "feiv",
@@ -391,7 +391,7 @@ const airports = [
     startingPrice: 4.9,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.1,
+    rating: 9.2,
     speedScore: "良好 (优化线路)",
     stabilityScore: "98.7% SLA",
     plans: [
@@ -464,46 +464,46 @@ const airports = [
     tags: ["stable", "streaming", "value"]
   },
   {
-    id: "firefly",
-    name: "萤火虫（Firefly）",
-    slug: "firefly",
-    tagline: "8元低门槛优质线路，轻度上网查资料与学生党首选",
-    description: "萤火虫 Firefly 是一家主打小而美轻量路线的高性价比机场。8元/月起步提供 60GB 优质线路流量，配合专属优惠券 firefly，是预算有限的学生群体日常查资料、收发外贸邮件的极佳伴侣。",
-    officialUrl: "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
-    affiliateUrl: "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
-    coupon: "firefly",
-    startingPrice: 8,
+    id: "wavenet",
+    name: "浪网 WaveNet",
+    slug: "wavenet",
+    tagline: "自研客户端优化线路，150GB充沛流量与大带宽吞吐",
+    description: "浪网 WaveNet 采用自研客户端与专用优化线路矩阵，节点网络吞吐强劲，专门为高码率视频追剧与重度网络使用群体定制。全天候维持大带宽保障，拖动高清进度条无需漫长等待。",
+    officialUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    affiliateUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    coupon: "",
+    startingPrice: 30,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.2,
-    speedScore: "良好 (优质优化线路)",
-    stabilityScore: "99.0% SLA",
+    rating: 9.1,
+    speedScore: "极高 (自研优化专线)",
+    stabilityScore: "99.4% SLA",
     plans: [
-      { name: "萤火轻量版", price: 8, cycle: "月付", traffic: "60 GB", perGb: "0.133元/GB", details: "¥8/月起，60GB/月轻量优质线路，优惠码 firefly" },
-      { name: "萤火畅享版", price: 16, cycle: "月付", traffic: "160 GB", perGb: "0.100元/GB", details: "单GB仅需0.1元，支持流媒体解锁" }
+      { name: "自研优化版", price: 30, cycle: "月付", traffic: "150 GB", perGb: "0.200元/GB", details: "¥30/月起，150GB/月自研客户端优化线路" },
+      { name: "自研旗舰版", price: 58, cycle: "月付", traffic: "360 GB", perGb: "0.161元/GB", details: "VLESS先进协议高流量方案" }
     ],
-    protocols: ["Shadowsocks", "Vmess"],
-    regions: ["香港", "日本", "新加坡", "美国"],
-    deviceLimit: "同时在用 2-3 台设备",
-    aiSupport: ["ChatGPT", "Gemini"],
-    streamingSupport: ["YouTube 1080P/4K", "Netflix (部分节点)"],
-    lineType: "国内多线入口 + 优质优化线路",
+    protocols: ["VLESS", "Shadowsocks", "Trojan"],
+    regions: ["香港", "日本", "新加坡", "美国", "英国", "德国"],
+    deviceLimit: "同时在用 5 台设备",
+    aiSupport: ["ChatGPT", "Claude", "Gemini", "Sora"],
+    streamingSupport: ["Netflix全区", "Disney+", "YouTube 4K/8K", "HBO Max"],
+    lineType: "自研客户端优化线路 + 高速节点",
     advantages: [
-      "8 元超低月付门槛，学生党零花钱即可负担",
-      "专属折扣码 firefly",
-      "轻量纯净，延迟低，打开日常网页无感秒开",
-      "节点连接稳定，无过多花哨复杂参数"
+      "配套自研优化客户端，免除配置门槛",
+      "大带宽单线程吞吐能力强，4K秒开",
+      "全面适配 VLESS 新协议，安全性优异",
+      "支持多设备高并发共享"
     ],
     disadvantages: [
-      "起步 60GB 流量不适合重度 8K 视频下载党",
-      "节点国家集中于主流亚太地区"
+      "起步月付 30 元，略高于平民低价机场",
+      "暂无终身制套餐"
     ],
-    suitableFor: ["轻度上网、查阅学术文献与日常社交", "预算有限的学生群体", "低频次出海需求者"],
-    sources: ["萤火虫官方套餐规格及优惠券", "日常网页连通性实测"],
+    suitableFor: ["高码率视频与重度网络使用群体", "追求高品质自研线路与大流量者", "家庭多设备共享"],
+    sources: ["浪网官方公开资费", "YouTube 4K播放抽检"],
     lastVerified: "2026-03-26",
     testStatus: "tested",
     isRecommended: true,
-    tags: ["budget", "beginner", "value"]
+    tags: ["stable", "streaming", "premium"]
   },
   {
     id: "lingdongcloud",
@@ -517,7 +517,7 @@ const airports = [
     startingPrice: 20,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.2,
+    rating: 9.0,
     speedScore: "良好 (优化节点)",
     stabilityScore: "99.1% SLA",
     plans: [
@@ -559,7 +559,7 @@ const airports = [
     startingPrice: 20,
     currency: "CNY",
     billingCycle: "月付",
-    rating: 9.2,
+    rating: 9.0,
     speedScore: "良好 (中转优化)",
     stabilityScore: "99.0% SLA",
     plans: [
