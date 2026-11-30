@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>iOS苹果手机机场配置教程 - Shadowrocket小火箭/Quantumult X指南 | FlyVPN</title>
-  <meta name="description" content="针对 iPhone 和 iPad 用户，详解使用海外 Apple ID 在 App Store 下载 Shadowrocket（小火箭），扫描二维码或导入订阅开始高速科学上网。">
+  <meta name="description" content="针对 iOS 14.0+ (iPhone/iPad) 系统用户打造，详尽指导从零安装 Shadowrocket 小火箭、订阅导入与智能分流配置。">
   <link rel="canonical" href="https://flyvpn.co/guides/ios.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="iOS苹果手机机场配置教程 - Shadowrocket小火箭/Quantumult X指南 | FlyVPN">
-  <meta property="og:description" content="针对 iPhone 和 iPad 用户，详解使用海外 Apple ID 在 App Store 下载 Shadowrocket（小火箭），扫描二维码或导入订阅开始高速科学上网。">
+  <meta property="og:description" content="针对 iOS 14.0+ (iPhone/iPad) 系统用户打造，详尽指导从零安装 Shadowrocket 小火箭、订阅导入与智能分流配置。">
   <meta property="og:url" content="https://flyvpn.co/guides/ios.html">
   <meta property="og:site_name" content="FlyVPN.co 机场推荐与VPN节点评测">
   <meta property="og:image" content="https://flyvpn.co/images/og-cover.png">
@@ -20,7 +20,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="iOS苹果手机机场配置教程 - Shadowrocket小火箭/Quantumult X指南 | FlyVPN">
-  <meta name="twitter:description" content="针对 iPhone 和 iPad 用户，详解使用海外 Apple ID 在 App Store 下载 Shadowrocket（小火箭），扫描二维码或导入订阅开始高速科学上网。">
+  <meta name="twitter:description" content="针对 iOS 14.0+ (iPhone/iPad) 系统用户打造，详尽指导从零安装 Shadowrocket 小火箭、订阅导入与智能分流配置。">
   
   <!-- 原生标准 CSS (严格相对路径) -->
   <link rel="stylesheet" href="../css/style.css">
@@ -60,22 +60,22 @@
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item"><a href="./index.html">教程中心</a></span>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-item active">IOS 教程</span>
+          <span class="breadcrumb-item active">iOS</span>
         </nav>
 
         <header class="article-header">
-          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">iOS生态指引</span>
+          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">iOS</span>
           <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">iOS 苹果设备机场节点配置：Shadowrocket 小火箭一键配置与规则分流教学</h1>
           <div class="article-meta">
-            <span>支持系统：iOS 14.0 及以上 (iPhone / iPad)</span>
-            <span>核心客户端：Shadowrocket (小火箭) 或 Quantumult X / Loon</span>
+            <span>支持系统：iOS 14.0+ (iPhone/iPad)</span>
+            <span>核心客户端：Shadowrocket 小火箭</span>
             <span>难度等级：零基础小白友好</span>
           </div>
         </header>
 
         <div class="quick-answer-card">
           <div class="quick-answer-header">💡 核心配置摘要</div>
-          <div class="quick-answer-body"><p>针对 iPhone 和 iPad 用户，详解使用海外 Apple ID 在 App Store 下载 Shadowrocket（小火箭），扫描二维码或导入订阅开始高速科学上网。</p></div>
+          <div class="quick-answer-body"><p>针对 iOS 14.0+ (iPhone/iPad) 系统用户打造，详尽指导从零安装 Shadowrocket 小火箭、订阅导入与智能分流配置。</p></div>
         </div>
 
         <article class="article-content">
@@ -85,32 +85,40 @@
               <div class="step-card">
                 <div class="step-number">1</div>
                 <div class="step-content">
-                  <div class="step-title">步骤一：准备非国区 Apple ID</div>
-                  <div class="step-desc">由于政策原因，Shadowrocket 在中国大陆 App Store 已下架。需登录美区/日区/港区 Apple ID 进行下载（可在 App Store 直接切换登录，切勿在系统设置 iCloud 登录）。</div>
+                  <div class="step-title">步骤一：准备适配的客户端与环境</div>
+                  <div class="step-desc">确认您的 iOS 14.0+ (iPhone/iPad) 系统处于最新稳定版，从官方开源 Releases 页面下载 Shadowrocket 小火箭 官方安装包或在应用商店完成下载。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">2</div>
                 <div class="step-content">
-                  <div class="step-title">步骤二：下载安装 Shadowrocket</div>
-                  <div class="step-desc">在海外 App Store 搜索“Shadowrocket”，认准开发者为 Pan modal 的正版四向小火箭图标完成安装购买。</div>
+                  <div class="step-title">步骤二：获取机场专属订阅链接</div>
+                  <div class="step-desc">登录您已购买的优质专线机场后台（如微风网络、隐形人或闪跃），在用户控制台找到“一键导入”或“复制通用 Clash/V2Ray 订阅链接”。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                  <div class="step-title">步骤三：一键添加节点订阅</div>
-                  <div class="step-desc">在 iPhone Safari 浏览器登录机场后台，点击“一键导入 Shadowrocket”，系统会自动唤醒小火箭并完成节点自动更新入库。</div>
+                  <div class="step-title">步骤三：导入订阅并拉取最新节点</div>
+                  <div class="step-desc">打开 Shadowrocket 小火箭，进入配置/订阅界面粘贴刚才复制的 URL，点击下载更新，确保节点列表显示正常延迟。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">4</div>
                 <div class="step-content">
-                  <div class="step-title">步骤四：选择节点并连接</div>
-                  <div class="step-desc">在节点列表中轻点选择想要的专线节点（前面带圆点），全局路由方式确认为“配置（Config）”，拨动顶部开关开启，首次弹窗输入 iPhone 锁屏密码允许添加 VPN 配置。</div>
+                  <div class="step-title">步骤四：选择节点并设定智能分流模式</div>
+                  <div class="step-desc">在代理分组中挑选延迟较低的香港、日本或新加坡专线节点，路由模式推荐设为“规则模式（Rule）”，保障国内流量直连免损耗。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                  <div class="step-title">步骤五：启动代理并测试网络连通性</div>
+                  <div class="step-desc">开启系统代理或全局开关，在浏览器打开 Google 或 YouTube 验证连接状态，体验高速无阻碍的极速网络。</div>
                 </div>
               </div>
             
@@ -120,13 +128,13 @@
           <div class="faq-list">
             
               <div class="faq-item">
-                <div class="faq-question"><span>❓ 导入节点后开关无法打开或立即断开？</span><span>▾</span></div>
-                <div class="faq-answer"><p><strong>解决办法：</strong>重启小火箭 App；进入设置检查是否开启了代理冲突的应用；确认 iOS 系统时间没有异常偏差。</p></div>
+                <div class="faq-question"><span>❓ 开启代理后浏览器无法加载网页或显示连接已重置？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>首先核查本机系统时间是否精确同步至秒级（时钟偏差超60秒会导致TLS握手失败）；检查杀毒软件是否拦截了虚拟网卡驱动；重新更新一次订阅以刷新失效节点。</p></div>
               </div>
             
               <div class="faq-item">
-                <div class="faq-question"><span>❓ 节点延迟测试全部显示超时？</span><span>▾</span></div>
-                <div class="faq-answer"><p><strong>解决办法：</strong>轻按订阅栏右侧小感叹号，下滑开启“更新订阅”，确认当前机场服务器没有更换新域名。</p></div>
+                <div class="faq-question"><span>❓ 国内微信、钉钉或淘宝加载变慢或断流？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>请务必检查代理客户端是否处于“Rule（规则分流）”模式，切勿开启“Global（全局代理）”，规则模式会自动白名单直连中国大陆流量。</p></div>
               </div>
             
           </div>

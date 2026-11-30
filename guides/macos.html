@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>macOS苹果电脑机场节点配置教程 - Clash Verge Rev指南 | FlyVPN</title>
-  <meta name="description" content="支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。">
+  <meta name="description" content="针对 macOS 12+ (Apple Silicon/Intel) 系统用户打造，详尽指导从零安装 Clash Verge Rev、订阅导入与智能分流配置。">
   <link rel="canonical" href="https://flyvpn.co/guides/macos.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="macOS苹果电脑机场节点配置教程 - Clash Verge Rev指南 | FlyVPN">
-  <meta property="og:description" content="支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。">
+  <meta property="og:description" content="针对 macOS 12+ (Apple Silicon/Intel) 系统用户打造，详尽指导从零安装 Clash Verge Rev、订阅导入与智能分流配置。">
   <meta property="og:url" content="https://flyvpn.co/guides/macos.html">
   <meta property="og:site_name" content="FlyVPN.co 机场推荐与VPN节点评测">
   <meta property="og:image" content="https://flyvpn.co/images/og-cover.png">
@@ -20,7 +20,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="macOS苹果电脑机场节点配置教程 - Clash Verge Rev指南 | FlyVPN">
-  <meta name="twitter:description" content="支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。">
+  <meta name="twitter:description" content="针对 macOS 12+ (Apple Silicon/Intel) 系统用户打造，详尽指导从零安装 Clash Verge Rev、订阅导入与智能分流配置。">
   
   <!-- 原生标准 CSS (严格相对路径) -->
   <link rel="stylesheet" href="../css/style.css">
@@ -60,22 +60,22 @@
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item"><a href="./index.html">教程中心</a></span>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-item active">MACOS 教程</span>
+          <span class="breadcrumb-item active">macOS</span>
         </nav>
 
         <header class="article-header">
-          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">Mac极客体验</span>
+          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">macOS</span>
           <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">macOS 平台机场节点配置教程：Clash Verge Rev 安装、权限授权与配置</h1>
           <div class="article-meta">
-            <span>支持系统：macOS 12 Monterey / 13 Ventura / 14 Sonoma / 15 Sequoia</span>
-            <span>核心客户端：Clash Verge Rev (支持 Arm64 / x64 原生架构)</span>
+            <span>支持系统：macOS 12+ (Apple Silicon/Intel)</span>
+            <span>核心客户端：Clash Verge Rev</span>
             <span>难度等级：零基础小白友好</span>
           </div>
         </header>
 
         <div class="quick-answer-card">
           <div class="quick-answer-header">💡 核心配置摘要</div>
-          <div class="quick-answer-body"><p>支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。</p></div>
+          <div class="quick-answer-body"><p>针对 macOS 12+ (Apple Silicon/Intel) 系统用户打造，详尽指导从零安装 Clash Verge Rev、订阅导入与智能分流配置。</p></div>
         </div>
 
         <article class="article-content">
@@ -85,32 +85,40 @@
               <div class="step-card">
                 <div class="step-number">1</div>
                 <div class="step-content">
-                  <div class="step-title">步骤一：下载适配的 DMG 安装包</div>
-                  <div class="step-desc">M芯片用户请下载带有 aarch64/arm64 标识的 DMG 文件，Intel芯片用户下载 x64 版本。拖拽至 Applications 应用程序文件夹。</div>
+                  <div class="step-title">步骤一：准备适配的客户端与环境</div>
+                  <div class="step-desc">确认您的 macOS 12+ (Apple Silicon/Intel) 系统处于最新稳定版，从官方开源 Releases 页面下载 Clash Verge Rev 官方安装包或在应用商店完成下载。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">2</div>
                 <div class="step-content">
-                  <div class="step-title">步骤二：安全权限与初次打开</div>
-                  <div class="step-desc">若打开提示“未识别的开发者”，前往“系统设置”→“隐私与安全性”中点击“仍要打开”完成初次启动。</div>
+                  <div class="step-title">步骤二：获取机场专属订阅链接</div>
+                  <div class="step-desc">登录您已购买的优质专线机场后台（如微风网络、隐形人或闪跃），在用户控制台找到“一键导入”或“复制通用 Clash/V2Ray 订阅链接”。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                  <div class="step-title">步骤三：导入机场订阅并选择内核</div>
-                  <div class="step-desc">在 Profiles 页面输入机场订阅 URL 点击 Import。在 Settings 中推荐安装“Tun Mode（虚拟网卡增强模式）”，全面接管终端命令行流量。</div>
+                  <div class="step-title">步骤三：导入订阅并拉取最新节点</div>
+                  <div class="step-desc">打开 Clash Verge Rev，进入配置/订阅界面粘贴刚才复制的 URL，点击下载更新，确保节点列表显示正常延迟。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">4</div>
                 <div class="step-content">
-                  <div class="step-title">步骤四：开启 System Proxy 开始上网</div>
-                  <div class="step-desc">在主界面勾选 System Proxy 开关。状态栏小猫咪图标亮起，Safari与Chrome即可直接访问全球互联网络。</div>
+                  <div class="step-title">步骤四：选择节点并设定智能分流模式</div>
+                  <div class="step-desc">在代理分组中挑选延迟较低的香港、日本或新加坡专线节点，路由模式推荐设为“规则模式（Rule）”，保障国内流量直连免损耗。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                  <div class="step-title">步骤五：启动代理并测试网络连通性</div>
+                  <div class="step-desc">开启系统代理或全局开关，在浏览器打开 Google 或 YouTube 验证连接状态，体验高速无阻碍的极速网络。</div>
                 </div>
               </div>
             
@@ -120,8 +128,13 @@
           <div class="faq-list">
             
               <div class="faq-item">
-                <div class="faq-question"><span>❓ 终端 Terminal 或 Git 命令无法走代理？</span><span>▾</span></div>
-                <div class="faq-answer"><p><strong>解决办法：</strong>在 Clash Verge Rev 中安装并开启 Tun Mode，或者在终端执行 `export https_proxy=http://127.0.0.1:7897` 即可。</p></div>
+                <div class="faq-question"><span>❓ 开启代理后浏览器无法加载网页或显示连接已重置？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>首先核查本机系统时间是否精确同步至秒级（时钟偏差超60秒会导致TLS握手失败）；检查杀毒软件是否拦截了虚拟网卡驱动；重新更新一次订阅以刷新失效节点。</p></div>
+              </div>
+            
+              <div class="faq-item">
+                <div class="faq-question"><span>❓ 国内微信、钉钉或淘宝加载变慢或断流？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>请务必检查代理客户端是否处于“Rule（规则分流）”模式，切勿开启“Global（全局代理）”，规则模式会自动白名单直连中国大陆流量。</p></div>
               </div>
             
           </div>

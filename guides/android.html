@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Android安卓手机机场节点配置教程 - Clash Meta/Surfboard使用指南 | FlyVPN</title>
-  <meta name="description" content="专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。">
+  <meta name="description" content="针对 Android 8.0+ 系统用户打造，详尽指导从零安装 Clash Meta for Android、订阅导入与智能分流配置。">
   <link rel="canonical" href="https://flyvpn.co/guides/android.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Android安卓手机机场节点配置教程 - Clash Meta/Surfboard使用指南 | FlyVPN">
-  <meta property="og:description" content="专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。">
+  <meta property="og:description" content="针对 Android 8.0+ 系统用户打造，详尽指导从零安装 Clash Meta for Android、订阅导入与智能分流配置。">
   <meta property="og:url" content="https://flyvpn.co/guides/android.html">
   <meta property="og:site_name" content="FlyVPN.co 机场推荐与VPN节点评测">
   <meta property="og:image" content="https://flyvpn.co/images/og-cover.png">
@@ -20,7 +20,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Android安卓手机机场节点配置教程 - Clash Meta/Surfboard使用指南 | FlyVPN">
-  <meta name="twitter:description" content="专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。">
+  <meta name="twitter:description" content="针对 Android 8.0+ 系统用户打造，详尽指导从零安装 Clash Meta for Android、订阅导入与智能分流配置。">
   
   <!-- 原生标准 CSS (严格相对路径) -->
   <link rel="stylesheet" href="../css/style.css">
@@ -60,22 +60,22 @@
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item"><a href="./index.html">教程中心</a></span>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-item active">ANDROID 教程</span>
+          <span class="breadcrumb-item active">Android</span>
         </nav>
 
         <header class="article-header">
-          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">移动端教程</span>
+          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">Android</span>
           <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">Android 安卓手机机场配置教程：Clash Meta for Android 与 Surfboard 详尽图文</h1>
           <div class="article-meta">
-            <span>支持系统：Android 8.0 及以上版本</span>
-            <span>核心客户端：Clash Meta for Android (CMFA) 或 Surfboard</span>
+            <span>支持系统：Android 8.0+</span>
+            <span>核心客户端：Clash Meta for Android</span>
             <span>难度等级：零基础小白友好</span>
           </div>
         </header>
 
         <div class="quick-answer-card">
           <div class="quick-answer-header">💡 核心配置摘要</div>
-          <div class="quick-answer-body"><p>专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。</p></div>
+          <div class="quick-answer-body"><p>针对 Android 8.0+ 系统用户打造，详尽指导从零安装 Clash Meta for Android、订阅导入与智能分流配置。</p></div>
         </div>
 
         <article class="article-content">
@@ -85,32 +85,40 @@
               <div class="step-card">
                 <div class="step-number">1</div>
                 <div class="step-content">
-                  <div class="step-title">步骤一：安装客户端 APK</div>
-                  <div class="step-desc">下载并安装经过代码签名的 Clash Meta for Android 安装包，系统提示权限请求时勾选允许创建 VPN 隧道连接。</div>
+                  <div class="step-title">步骤一：准备适配的客户端与环境</div>
+                  <div class="step-desc">确认您的 Android 8.0+ 系统处于最新稳定版，从官方开源 Releases 页面下载 Clash Meta for Android 官方安装包或在应用商店完成下载。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">2</div>
                 <div class="step-content">
-                  <div class="step-title">步骤二：复制机场提供的订阅链接</div>
-                  <div class="step-desc">在手机浏览器打开机场用户面板，选择“一键导入 Clash”；若无法自动唤起，可长按点击“复制订阅地址”。</div>
+                  <div class="step-title">步骤二：获取机场专属订阅链接</div>
+                  <div class="step-desc">登录您已购买的优质专线机场后台（如微风网络、隐形人或闪跃），在用户控制台找到“一键导入”或“复制通用 Clash/V2Ray 订阅链接”。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                  <div class="step-title">步骤三：添加配置并同步节点</div>
-                  <div class="step-desc">进入客户端点击“配置”→ 右上角“+”号 → 选择“URL”→ 粘贴订阅链接并命名（如“我的专线”）→ 点击右上角保存按钮完成下载。</div>
+                  <div class="step-title">步骤三：导入订阅并拉取最新节点</div>
+                  <div class="step-desc">打开 Clash Meta for Android，进入配置/订阅界面粘贴刚才复制的 URL，点击下载更新，确保节点列表显示正常延迟。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">4</div>
                 <div class="step-content">
-                  <div class="step-title">步骤四：启动代理并授权VPN连接</div>
-                  <div class="step-desc">回到主界面，点击中央的“已停止”按钮启动。首次启动系统会弹出“网络连接请求”，点击“确定”允许。通知栏出现钥匙小图标即表示运行正常。</div>
+                  <div class="step-title">步骤四：选择节点并设定智能分流模式</div>
+                  <div class="step-desc">在代理分组中挑选延迟较低的香港、日本或新加坡专线节点，路由模式推荐设为“规则模式（Rule）”，保障国内流量直连免损耗。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                  <div class="step-title">步骤五：启动代理并测试网络连通性</div>
+                  <div class="step-desc">开启系统代理或全局开关，在浏览器打开 Google 或 YouTube 验证连接状态，体验高速无阻碍的极速网络。</div>
                 </div>
               </div>
             
@@ -120,13 +128,13 @@
           <div class="faq-list">
             
               <div class="faq-item">
-                <div class="faq-question"><span>❓ 后台经常被系统杀进程断开？</span><span>▾</span></div>
-                <div class="faq-answer"><p><strong>解决办法：</strong>在手机系统的“电池优化”中将 Clash 设置为“无限制/允许后台运行”，并在多任务卡片界面下拉加锁保护。</p></div>
+                <div class="faq-question"><span>❓ 开启代理后浏览器无法加载网页或显示连接已重置？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>首先核查本机系统时间是否精确同步至秒级（时钟偏差超60秒会导致TLS握手失败）；检查杀毒软件是否拦截了虚拟网卡驱动；重新更新一次订阅以刷新失效节点。</p></div>
               </div>
             
               <div class="faq-item">
-                <div class="faq-question"><span>❓ 国内微信或者淘宝加载变慢？</span><span>▾</span></div>
-                <div class="faq-answer"><p><strong>解决办法：</strong>确保路由模式处于“规则（Rule）”模式，不要开启“全局（Global）”。规则模式会自动将国内流量直连，丝毫不影响国内App速度。</p></div>
+                <div class="faq-question"><span>❓ 国内微信、钉钉或淘宝加载变慢或断流？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>请务必检查代理客户端是否处于“Rule（规则分流）”模式，切勿开启“Global（全局代理）”，规则模式会自动白名单直连中国大陆流量。</p></div>
               </div>
             
           </div>

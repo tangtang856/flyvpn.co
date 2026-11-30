@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Windows系统机场节点配置教程 - Clash Verge/v2rayN图文指南 | FlyVPN</title>
-  <meta name="description" content="详细图文指导 Windows 10/11 用户从零安装 Clash Verge Rev 或 v2rayN，完成一键订阅导入、规则分流选择、系统代理开启及常见报错排查。">
+  <meta name="description" content="针对 Windows 10 / 11 系统用户打造，详尽指导从零安装 Clash Verge Rev (推荐) 或 v2rayN、订阅导入与智能分流配置。">
   <link rel="canonical" href="https://flyvpn.co/guides/windows.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Windows系统机场节点配置教程 - Clash Verge/v2rayN图文指南 | FlyVPN">
-  <meta property="og:description" content="详细图文指导 Windows 10/11 用户从零安装 Clash Verge Rev 或 v2rayN，完成一键订阅导入、规则分流选择、系统代理开启及常见报错排查。">
+  <meta property="og:description" content="针对 Windows 10 / 11 系统用户打造，详尽指导从零安装 Clash Verge Rev (推荐) 或 v2rayN、订阅导入与智能分流配置。">
   <meta property="og:url" content="https://flyvpn.co/guides/windows.html">
   <meta property="og:site_name" content="FlyVPN.co 机场推荐与VPN节点评测">
   <meta property="og:image" content="https://flyvpn.co/images/og-cover.png">
@@ -20,7 +20,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Windows系统机场节点配置教程 - Clash Verge/v2rayN图文指南 | FlyVPN">
-  <meta name="twitter:description" content="详细图文指导 Windows 10/11 用户从零安装 Clash Verge Rev 或 v2rayN，完成一键订阅导入、规则分流选择、系统代理开启及常见报错排查。">
+  <meta name="twitter:description" content="针对 Windows 10 / 11 系统用户打造，详尽指导从零安装 Clash Verge Rev (推荐) 或 v2rayN、订阅导入与智能分流配置。">
   
   <!-- 原生标准 CSS (严格相对路径) -->
   <link rel="stylesheet" href="../css/style.css">
@@ -60,14 +60,14 @@
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item"><a href="./index.html">教程中心</a></span>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-item active">WINDOWS 教程</span>
+          <span class="breadcrumb-item active">Windows</span>
         </nav>
 
         <header class="article-header">
-          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">桌面主流教程</span>
+          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">Windows</span>
           <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">Windows 平台机场节点配置教程：Clash Verge Rev 与 v2rayN 极速上手</h1>
           <div class="article-meta">
-            <span>支持系统：Windows 10 / Windows 11 (64位)</span>
+            <span>支持系统：Windows 10 / 11</span>
             <span>核心客户端：Clash Verge Rev (推荐) 或 v2rayN</span>
             <span>难度等级：零基础小白友好</span>
           </div>
@@ -75,7 +75,7 @@
 
         <div class="quick-answer-card">
           <div class="quick-answer-header">💡 核心配置摘要</div>
-          <div class="quick-answer-body"><p>详细图文指导 Windows 10/11 用户从零安装 Clash Verge Rev 或 v2rayN，完成一键订阅导入、规则分流选择、系统代理开启及常见报错排查。</p></div>
+          <div class="quick-answer-body"><p>针对 Windows 10 / 11 系统用户打造，详尽指导从零安装 Clash Verge Rev (推荐) 或 v2rayN、订阅导入与智能分流配置。</p></div>
         </div>
 
         <article class="article-content">
@@ -85,40 +85,40 @@
               <div class="step-card">
                 <div class="step-number">1</div>
                 <div class="step-content">
-                  <div class="step-title">步骤一：下载与安装客户端</div>
-                  <div class="step-desc">访问官方开源仓库下载 Clash Verge Rev（支持最新 Clash Meta/Mihomo 核心内核）。安装时按提示完成驱动与服务模式授权。</div>
+                  <div class="step-title">步骤一：准备适配的客户端与环境</div>
+                  <div class="step-desc">确认您的 Windows 10 / 11 系统处于最新稳定版，从官方开源 Releases 页面下载 Clash Verge Rev (推荐) 或 v2rayN 官方安装包或在应用商店完成下载。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">2</div>
                 <div class="step-content">
-                  <div class="step-title">步骤二：获取机场订阅链接</div>
-                  <div class="step-desc">登录您购买的机场后台（如隐形人、微风网络等），在用户仪表盘找到“订阅中心”或“一键导入”，点击“复制 Clash 订阅链接”到剪贴板。</div>
+                  <div class="step-title">步骤二：获取机场专属订阅链接</div>
+                  <div class="step-desc">登录您已购买的优质专线机场后台（如微风网络、隐形人或闪跃），在用户控制台找到“一键导入”或“复制通用 Clash/V2Ray 订阅链接”。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                  <div class="step-title">步骤三：导入订阅并更新配置</div>
-                  <div class="step-desc">打开 Clash Verge Rev，进入“配置（Profiles）”界面，在上方输入框粘贴刚复制的订阅 URL，点击“保存并导入（Import）”，等待显示绿色成功状态。</div>
+                  <div class="step-title">步骤三：导入订阅并拉取最新节点</div>
+                  <div class="step-desc">打开 Clash Verge Rev (推荐) 或 v2rayN，进入配置/订阅界面粘贴刚才复制的 URL，点击下载更新，确保节点列表显示正常延迟。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">4</div>
                 <div class="step-content">
-                  <div class="step-title">步骤四：选择节点与代理模式</div>
-                  <div class="step-desc">点击左侧“代理（Proxies）”，右上角代理模式推荐选择“规则（Rule）”，展开节点分组，选中您想使用的优质节点（如香港、日本或新加坡专线）。</div>
+                  <div class="step-title">步骤四：选择节点并设定智能分流模式</div>
+                  <div class="step-desc">在代理分组中挑选延迟较低的香港、日本或新加坡专线节点，路由模式推荐设为“规则模式（Rule）”，保障国内流量直连免损耗。</div>
                 </div>
               </div>
             
               <div class="step-card">
                 <div class="step-number">5</div>
                 <div class="step-content">
-                  <div class="step-title">步骤五：开启系统代理与开机自启</div>
-                  <div class="step-desc">回到软件“设置（Settings）”，开启“系统代理（System Proxy）”开关。此时打开浏览器即可畅快访问 Google、YouTube 等国际网站。</div>
+                  <div class="step-title">步骤五：启动代理并测试网络连通性</div>
+                  <div class="step-desc">开启系统代理或全局开关，在浏览器打开 Google 或 YouTube 验证连接状态，体验高速无阻碍的极速网络。</div>
                 </div>
               </div>
             
@@ -128,13 +128,13 @@
           <div class="faq-list">
             
               <div class="faq-item">
-                <div class="faq-question"><span>❓ 开启系统代理后依然打不开外网？</span><span>▾</span></div>
-                <div class="faq-answer"><p><strong>解决办法：</strong>检查Windows系统时间是否精确同步（误差大于1分钟会导致握手失败）；关闭杀毒软件对虚拟网卡的阻拦；检查是否与其他VPN软件发生端口冲突。</p></div>
+                <div class="faq-question"><span>❓ 开启代理后浏览器无法加载网页或显示连接已重置？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>首先核查本机系统时间是否精确同步至秒级（时钟偏差超60秒会导致TLS握手失败）；检查杀毒软件是否拦截了虚拟网卡驱动；重新更新一次订阅以刷新失效节点。</p></div>
               </div>
             
               <div class="faq-item">
-                <div class="faq-question"><span>❓ 软件显示全部节点都是'Timeout'或'0ms'？</span><span>▾</span></div>
-                <div class="faq-answer"><p><strong>解决办法：</strong>通常是订阅链接已过期或流量耗尽，回到机场后台确认套餐状态，并在Clash中右键点击配置重新执行“更新（Update）”。</p></div>
+                <div class="faq-question"><span>❓ 国内微信、钉钉或淘宝加载变慢或断流？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>请务必检查代理客户端是否处于“Rule（规则分流）”模式，切勿开启“Global（全局代理）”，规则模式会自动白名单直连中国大陆流量。</p></div>
               </div>
             
           </div>

@@ -497,11 +497,11 @@ function generateHome() {
             <h2 class="section-title">最新深度选购与安全避坑文章</h2>
             <p class="section-subtitle">持续分享翻墙网络技巧、分流规则优化与风控防范心得</p>
           </div>
-          <a href="${rel(currentFile, 'blog/index.html')}" class="view-all-link">查看博客专栏 →</a>
+          <a href="${rel(currentFile, 'blog/index.html')}" class="view-all-link">查看全部 100 篇博客专栏 →</a>
         </div>
 
         <div class="cards-grid">
-          ${contentData.articles.map(art => {
+          ${contentData.articles.slice(0, 6).map(art => {
             const artUrl = rel(currentFile, `blog/${art.slug}.html`);
             return `
               <div class="topic-card">
@@ -1306,6 +1306,15 @@ function generateGuides() {
     const title = '机场节点导入与订阅使用教程 - Clash/Shadowrocket客户端配置 | FlyVPN';
     const description = '全平台科学上网新手配置中心，提供 Windows、Android、iOS 及 macOS 系统的客户端下载、一键订阅导入、规则分流与报错排查图文教程。';
 
+    const guidesList = Object.values(contentData.guides);
+    const systemGroups = [
+      { id: 'win', title: '💻 Windows 平台客户端与配置教程', filter: g => g.system.includes('Windows') },
+      { id: 'android', title: '📱 Android 安卓手机客户端教程', filter: g => g.system.includes('Android') },
+      { id: 'ios', title: '🍎 iOS 苹果手机与 iPad 教程', filter: g => g.system.includes('iOS') },
+      { id: 'macos', title: '🖥️ macOS 苹果电脑客户端教程', filter: g => g.system.includes('macOS') },
+      { id: 'router', title: '📡 路由器与智能设备进阶配置', filter: g => !['Windows', 'Android', 'iOS', 'macOS'].some(sys => g.system.includes(sys)) || g.system.includes('路由器') || g.system.includes('Linux') || g.system.includes('Apple TV') || g.system.includes('游戏主机') }
+    ];
+
     const contentHtml = `
       <div class="container" style="padding-top: 2rem;">
         <nav class="breadcrumbs">
@@ -1315,25 +1324,40 @@ function generateGuides() {
         </nav>
 
         <div class="article-header">
-          <h1 class="hero-title" style="text-align: left; margin-bottom: 0.5rem;">全平台机场节点配置与新手科学上网教程中心</h1>
+          <h1 class="hero-title" style="text-align: left; margin-bottom: 0.5rem;">全平台机场节点配置与新手科学上网教程中心 (共 30 篇)</h1>
           <p class="section-subtitle" style="font-size: 1.05rem;">
-            覆盖电脑与移动端四大主流操作系统，手把手图文指引从下载安装到高速上网的完整步骤。
+            覆盖电脑、移动端与智能家庭设备主流系统，手把手图文指引从下载安装、订阅导入到分流避坑的完整步骤。
           </p>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.25rem;">
+            <a href="#win" class="btn-secondary" style="font-size: 0.88rem; padding: 0.4rem 0.85rem;">💻 Windows (6)</a>
+            <a href="#android" class="btn-secondary" style="font-size: 0.88rem; padding: 0.4rem 0.85rem;">📱 Android (6)</a>
+            <a href="#ios" class="btn-secondary" style="font-size: 0.88rem; padding: 0.4rem 0.85rem;">🍎 iOS (6)</a>
+            <a href="#macos" class="btn-secondary" style="font-size: 0.88rem; padding: 0.4rem 0.85rem;">🖥️ macOS (6)</a>
+            <a href="#router" class="btn-secondary" style="font-size: 0.88rem; padding: 0.4rem 0.85rem;">📡 路由器与设备 (6)</a>
+          </div>
         </div>
 
-        <div class="cards-grid" style="margin-top: 2rem;">
-          ${Object.values(contentData.guides).map(g => `
-            <div class="topic-card">
-              <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">${g.badge}</span>
-              <h3 class="topic-title"><a href="${rel(currentFile, `guides/${g.slug}.html`)}">${g.h1}</a></h3>
-              <p class="topic-desc">${g.description}</p>
-              <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem;">
-                适配系统：${g.system} · 推荐软件：${g.software}
+        ${systemGroups.map(grp => {
+          const items = guidesList.filter(grp.filter);
+          return `
+            <section id="${grp.id}" style="margin-top: 3rem;">
+              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.25rem; border-left: 4px solid var(--primary); padding-left: 0.75rem;">${grp.title}</h2>
+              <div class="cards-grid">
+                ${items.map(g => `
+                  <div class="topic-card">
+                    <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">${g.badge}</span>
+                    <h3 class="topic-title"><a href="${rel(currentFile, `guides/${g.slug}.html`)}">${g.h1}</a></h3>
+                    <p class="topic-desc">${g.description}</p>
+                    <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 1rem;">
+                      适配系统：${g.system} · 推荐软件：${g.software}
+                    </div>
+                    <a href="${rel(currentFile, `guides/${g.slug}.html`)}" class="btn-primary">阅读详细图文指南 →</a>
+                  </div>
+                `).join('')}
               </div>
-              <a href="${rel(currentFile, `guides/${g.slug}.html`)}" class="btn-primary">阅读详细图文指南 →</a>
-            </div>
-          `).join('')}
-        </div>
+            </section>
+          `;
+        }).join('')}
       </div>
     `;
 
@@ -1347,7 +1371,7 @@ function generateGuides() {
     }));
   }
 
-  // guides/[windows, android, ios, macos].html
+  // guides/[slug].html
   Object.values(contentData.guides).forEach(g => {
     const currentFile = `guides/${g.slug}.html`;
 
@@ -1358,7 +1382,7 @@ function generateGuides() {
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item"><a href="${rel(currentFile, 'guides/index.html')}">教程中心</a></span>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-item active">${g.slug.toUpperCase()} 教程</span>
+          <span class="breadcrumb-item active">${g.badge || g.h1}</span>
         </nav>
 
         <header class="article-header">
@@ -1425,6 +1449,15 @@ function generateBlog() {
     const title = '科学上网博客专栏 - 机场防坑避雷与网络技术技巧 | FlyVPN';
     const description = '分享科学上网机场选购技巧、防跑路避雷秘籍、Clash分流规则优化、公用WiFi安全加密及针对ChatGPT/Claude大模型防封号的网络实战经验。';
 
+    const categories = [
+      { name: '选购防坑', icon: '🛡️', count: 20 },
+      { name: '线路技术', icon: '⚡', count: 20 },
+      { name: 'AI生产力', icon: '🤖', count: 15 },
+      { name: '流媒体解锁', icon: '🎬', count: 15 },
+      { name: '客户端优化', icon: '⚙️', count: 15 },
+      { name: '网络安全', icon: '🔒', count: 15 }
+    ];
+
     const contentHtml = `
       <div class="container" style="padding-top: 2rem;">
         <nav class="breadcrumbs">
@@ -1434,23 +1467,36 @@ function generateBlog() {
         </nav>
 
         <div class="article-header">
-          <h1 class="hero-title" style="text-align: left; margin-bottom: 0.5rem;">科学上网与网络优化深度博客专栏</h1>
+          <h1 class="hero-title" style="text-align: left; margin-bottom: 0.5rem;">科学上网与网络优化深度博客专栏 (共 100 篇)</h1>
           <p class="section-subtitle" style="font-size: 1.05rem;">坚持原创实测，探讨前沿网络协议、分流规则配置与安全防坑技巧。</p>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.25rem;">
+            ${categories.map((c, i) => `
+              <a href="#cat-${i + 1}" class="btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">${c.icon} ${c.name} (${c.count})</a>
+            `).join('')}
+          </div>
         </div>
 
-        <div class="cards-grid" style="margin-top: 2rem;">
-          ${contentData.articles.map(art => `
-            <div class="topic-card">
-              <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">${art.category}</span>
-              <h3 class="topic-title"><a href="${rel(currentFile, `blog/${art.slug}.html`)}">${art.h1}</a></h3>
-              <p class="topic-desc">${art.summary}</p>
-              <div style="font-size: 0.82rem; color: var(--text-light); margin-bottom: 0.75rem;">
-                更新时间：${art.updatedDate} · 预计阅读：${art.readTime}
+        ${categories.map((cat, i) => {
+          const items = contentData.articles.filter(a => a.category === cat.name);
+          return `
+            <section id="cat-${i + 1}" style="margin-top: 3rem;">
+              <h2 class="section-title" style="font-size: 1.45rem; margin-bottom: 1.25rem; border-left: 4px solid var(--primary); padding-left: 0.75rem;">${cat.icon} ${cat.name} 专栏 (${items.length} 篇)</h2>
+              <div class="cards-grid">
+                ${items.map(art => `
+                  <div class="topic-card">
+                    <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">${art.category}</span>
+                    <h3 class="topic-title"><a href="${rel(currentFile, `blog/${art.slug}.html`)}">${art.h1}</a></h3>
+                    <p class="topic-desc">${art.summary}</p>
+                    <div style="font-size: 0.82rem; color: var(--text-light); margin-bottom: 0.75rem;">
+                      更新时间：${art.updatedDate} · 预计阅读：${art.readTime}
+                    </div>
+                    <a href="${rel(currentFile, `blog/${art.slug}.html`)}" class="view-all-link">阅读正文 →</a>
+                  </div>
+                `).join('')}
               </div>
-              <a href="${rel(currentFile, `blog/${art.slug}.html`)}" class="view-all-link">阅读正文 →</a>
-            </div>
-          `).join('')}
-        </div>
+            </section>
+          `;
+        }).join('')}
       </div>
     `;
 
@@ -1879,10 +1925,7 @@ Sitemap: https://flyvpn.co/sitemap.xml
     { loc: 'ranking/stable.html', changefreq: 'weekly', priority: '0.8' },
     { loc: 'compare/index.html', changefreq: 'weekly', priority: '0.9' },
     { loc: 'guides/index.html', changefreq: 'weekly', priority: '0.8' },
-    { loc: 'guides/windows.html', changefreq: 'monthly', priority: '0.8' },
-    { loc: 'guides/android.html', changefreq: 'monthly', priority: '0.8' },
-    { loc: 'guides/ios.html', changefreq: 'monthly', priority: '0.8' },
-    { loc: 'guides/macos.html', changefreq: 'monthly', priority: '0.8' },
+    ...Object.values(contentData.guides).map(g => ({ loc: `guides/${g.slug}.html`, changefreq: 'monthly', priority: '0.8' })),
     { loc: 'airport/index.html', changefreq: 'weekly', priority: '0.7' },
     ...airports.map(a => ({ loc: `airport/${a.slug}.html`, changefreq: 'weekly', priority: '0.8' })),
     { loc: 'review/index.html', changefreq: 'weekly', priority: '0.8' },
