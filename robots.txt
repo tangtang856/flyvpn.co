@@ -1,0 +1,10 @@
+# robots.txt for https://flyvpn.co
+User-agent: *
+Allow: /
+
+# Exclude error and test artifacts
+Disallow: /404.html
+Disallow: /scratch/
+Disallow: /scripts/
+
+Sitemap: https://flyvpn.co/sitemap.xml

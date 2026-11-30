@@ -1,0 +1,30 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,商业调查/推荐,https://flyvpn.co/index.html,首页,P0,2026优质机场推荐与VPN节点评测指南 - 极速稳定翻墙梯子推荐 | FlyVPN,2026 优质机场推荐与科学上网VPN节点选购指南
+性价比机场,商业调查/比价,https://flyvpn.co/recommend/budget.html,专题页,P0,2026高性价比机场推荐 - 便宜好用的VPN梯子节点评测 | FlyVPN,2026 高性价比机场推荐与便宜实用梯子选购指南
+机场节点,信息获取/配置,https://flyvpn.co/guides/index.html,教程中心,P1,机场节点导入与订阅使用教程 - Clash/Shadowrocket客户端配置 | FlyVPN,机场节点配置与全平台科学上网客户端使用指南
+梯子推荐,商业调查/导航,https://flyvpn.co/ranking/overall.html,排行榜,P0,2026稳定好用梯子推荐综合排行榜 - 翻墙机场节点横向对比 | FlyVPN,2026 稳定好用梯子推荐与机场综合排行榜
+vpn,基础认知/对比,https://flyvpn.co/glossary/vpn-vs-airport.html,百科/科普,P1,什么是VPN？VPN与机场代理节点的本质区别深度解析 | FlyVPN,什么是VPN？VPN与机场节点协议深度对比科普
+vpn机场,技术理解/选购,https://flyvpn.co/blog/airport-selection-guide.html,博客指南,P1,什么是VPN机场？2026科学上网机场选购防坑全攻略 | FlyVPN,什么是VPN机场？2026科学上网机场选购防坑全攻略
+vpn节点,网络线路/协议,https://flyvpn.co/glossary/line-types.html,百科/科普,P1,VPN节点线路类型解析 - IPLC/IEPL专线与BGP中继区别 | FlyVPN,VPN机场节点线路类型深度解析：IPLC专线与直连差异
+vpn推荐,商业调查/评测,https://flyvpn.co/recommend/index.html,推荐聚合,P0,2026优质VPN推荐与机场节点选购指南 - 全场景翻墙梯子精选 | FlyVPN,2026 优质VPN推荐与多场景机场梯子精选指南
+高端专线机场,高预算/稳定,https://flyvpn.co/recommend/premium.html,专题页,P1,高端专线机场推荐 - 原生IPLC/IEPL企业级内网专线评测 | FlyVPN,高端专线机场推荐：追求极致低延迟与零卡顿体验
+新手入门机场,新手/易用,https://flyvpn.co/recommend/beginner.html,专题页,P1,新手入门机场推荐 - 一键连接与免折腾翻墙梯子选购指南 | FlyVPN,新手入门机场推荐：开箱即用与简单易上手的优质梯子
+稳定优先机场,防封锁/晚高峰,https://flyvpn.co/recommend/stable.html,专题页,P1,稳定翻墙机场推荐 - 晚高峰不限速抗封锁优质节点精选 | FlyVPN,稳定优先机场推荐：晚高峰丝滑不卡顿的梯子梯队
+AI大模型解锁机场,AI工具专线,https://flyvpn.co/recommend/ai.html,专题页,P1,支持ChatGPT/Claude/Sora的AI机场推荐 - 原生IP纯净节点 | FlyVPN,支持ChatGPT与Claude大模型访问的AI专线机场推荐
+流媒体解锁机场,影音流媒体,https://flyvpn.co/recommend/streaming.html,专题页,P1,Netflix/Disney+/YouTube 4K流媒体解锁机场推荐 | FlyVPN,4K流媒体解锁机场推荐：Netflix与YouTube极致观影体验
+性价比排行榜,比价/每GB成本,https://flyvpn.co/ranking/value.html,排行榜,P1,2026机场性价比排行榜 - 真实单GB流量成本测算对比 | FlyVPN,2026 机场性价比排行榜：真实单GB价格折算与超值梯子推荐
+低预算排行榜,平民/学生党,https://flyvpn.co/ranking/budget.html,排行榜,P1,平民低预算便宜机场排行榜 - 10元内月付轻量翻墙推荐 | FlyVPN,平民低预算便宜机场排行榜：月付十元以内的实用轻量梯子
+稳定性排行榜,SLA与低丢包,https://flyvpn.co/ranking/stable.html,排行榜,P1,2026机场网络稳定性排行榜 - IPLC专线高可用晚高峰评测 | FlyVPN,2026 机场网络稳定性排行榜：晚高峰抗波动与高SLA专线梯子
+机场横向对比工具,决策辅助/对比,https://flyvpn.co/compare/index.html,功能工具,P0,机场横向对比工具 - 参数/线路/价格/流媒体解锁在线比对 | FlyVPN,机场横向对比工具：多维度参数在线一键比对
+Windows客户端配置,操作教程,https://flyvpn.co/guides/windows.html,教程,P1,Windows系统机场节点配置教程 - Clash Verge/v2rayN图文指南 | FlyVPN,Windows 平台机场节点配置教程：Clash Verge 与 v2rayN 详细图文
+Android客户端配置,操作教程,https://flyvpn.co/guides/android.html,教程,P1,Android安卓手机机场节点配置教程 - Clash Meta/Surfboard使用指南 | FlyVPN,Android 安卓手机机场配置教程：Clash 与 Surfboard 极速上手
+iOS客户端配置,操作教程,https://flyvpn.co/guides/ios.html,教程,P1,iOS苹果手机机场配置教程 - Shadowrocket小火箭/Quantumult X指南 | FlyVPN,iOS 苹果设备机场节点配置：Shadowrocket 小火箭详细指南
+macOS客户端配置,操作教程,https://flyvpn.co/guides/macos.html,教程,P1,macOS苹果电脑机场节点配置教程 - Clash Verge Rev指南 | FlyVPN,macOS 平台机场节点配置教程：Clash Verge Rev 安装与订阅
+机场跑路避坑指南,风险防范,https://flyvpn.co/blog/avoid-airport-scams.html,博客,P1,机场跑路防坑避雷指南 - 警惕低价年付陷阱与安全订阅法则 | FlyVPN,机场跑路防坑避雷指南：远离低价年付陷阱与理性购买建议
+Shadowsocks与V2Ray协议区别,技术原理,https://flyvpn.co/glossary/protocols.html,百科,P2,Shadowsocks/Vmess/Vless/Trojan/Hysteria2 协议区别深度解析 | FlyVPN,常见翻墙代理协议深度解析：SS/Vmess/Trojan/Hysteria2对比
+规则分流与全局代理设置,网络技巧,https://flyvpn.co/blog/clash-rules-explained.html,博客,P2,Clash分流规则详解 - 什么是国内直连与国外代理分流机制 | FlyVPN,Clash分流规则详解：彻底搞懂国内直连与国外分流
+关于我们,站点介绍,https://flyvpn.co/about/index.html,信息页,P2,关于 FlyVPN - 独立中立的中文机场与VPN节点资讯评测机构,关于 FlyVPN：中立、客观的中文翻墙资讯与技术评测平台
+编辑政策与测试规范,可信度,https://flyvpn.co/editorial-policy/index.html,信息页,P2,编辑政策与客观测评规范 - 拒绝虚构测试与虚假背书 | FlyVPN,FlyVPN 编辑政策与测评评级规范
+免责声明与服务条款,合规,https://flyvpn.co/disclaimer/index.html,信息页,P2,免责声明与法律合规提示 | FlyVPN,免责声明与服务条款
+隐私政策,隐私合规,https://flyvpn.co/privacy-policy/index.html,信息页,P2,用户隐私政策说明 | FlyVPN,FlyVPN 用户隐私保护政策
+联系我们,联系反馈,https://flyvpn.co/contact/index.html,信息页,P2,联系我们与商务反馈渠道 | FlyVPN,联系 FlyVPN 团队

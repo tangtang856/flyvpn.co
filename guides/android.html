@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android安卓手机机场节点配置教程 - Clash Meta/Surfboard使用指南 | FlyVPN</title>
+  <meta name="description" content="专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。">
+  <link rel="canonical" href="https://flyvpn.co/guides/android.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  
+  <!-- Open Graph / Bing & Social -->
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Android安卓手机机场节点配置教程 - Clash Meta/Surfboard使用指南 | FlyVPN">
+  <meta property="og:description" content="专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。">
+  <meta property="og:url" content="https://flyvpn.co/guides/android.html">
+  <meta property="og:site_name" content="FlyVPN.co 机场推荐与VPN节点评测">
+  <meta property="og:image" content="https://flyvpn.co/images/og-cover.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Android安卓手机机场节点配置教程 - Clash Meta/Surfboard使用指南 | FlyVPN">
+  <meta name="twitter:description" content="专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。">
+  
+  <!-- 原生标准 CSS (严格相对路径) -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">
+        <span class="logo-badge">FLY</span> FlyVPN.co
+        <span class="logo-sub">机场推荐与节点评测</span>
+      </a>
+      
+      <button class="menu-toggle" aria-label="切换导航菜单">☰</button>
+      
+      <nav class="site-nav">
+        <a href="../index.html" class="nav-link ">首页</a>
+        <a href="../recommend/index.html" class="nav-link ">机场推荐</a>
+        <a href="../ranking/overall.html" class="nav-link ">综合排行</a>
+        <a href="../review/index.html" class="nav-link ">深度评测</a>
+        <a href="../compare/index.html" class="nav-link ">对比工具</a>
+        <a href="./index.html" class="nav-link active">新手教程</a>
+        <a href="../blog/index.html" class="nav-link ">博客专栏</a>
+        <a href="../compare/index.html" class="nav-cta">选购工具</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    
+      <div class="article-container" style="padding-top: 2rem;">
+        <nav class="breadcrumbs">
+          <span class="breadcrumb-item"><a href="../index.html">首页</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item"><a href="./index.html">教程中心</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item active">ANDROID 教程</span>
+        </nav>
+
+        <header class="article-header">
+          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">移动端教程</span>
+          <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">Android 安卓手机机场配置教程：Clash Meta for Android 与 Surfboard 详尽图文</h1>
+          <div class="article-meta">
+            <span>支持系统：Android 8.0 及以上版本</span>
+            <span>核心客户端：Clash Meta for Android (CMFA) 或 Surfboard</span>
+            <span>难度等级：零基础小白友好</span>
+          </div>
+        </header>
+
+        <div class="quick-answer-card">
+          <div class="quick-answer-header">💡 核心配置摘要</div>
+          <div class="quick-answer-body"><p>专为小米、华为、OPPO、vivo 及三星等安卓手机用户编写，手把手教你配置 Clash Meta (CMFA) 或 Surfboard，轻松实现智能分流翻墙。</p></div>
+        </div>
+
+        <article class="article-content">
+          <h2>一、分步图文操作流程</h2>
+          <div class="guide-steps">
+            
+              <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <div class="step-title">步骤一：安装客户端 APK</div>
+                  <div class="step-desc">下载并安装经过代码签名的 Clash Meta for Android 安装包，系统提示权限请求时勾选允许创建 VPN 隧道连接。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <div class="step-title">步骤二：复制机场提供的订阅链接</div>
+                  <div class="step-desc">在手机浏览器打开机场用户面板，选择“一键导入 Clash”；若无法自动唤起，可长按点击“复制订阅地址”。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <div class="step-title">步骤三：添加配置并同步节点</div>
+                  <div class="step-desc">进入客户端点击“配置”→ 右上角“+”号 → 选择“URL”→ 粘贴订阅链接并命名（如“我的专线”）→ 点击右上角保存按钮完成下载。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                  <div class="step-title">步骤四：启动代理并授权VPN连接</div>
+                  <div class="step-desc">回到主界面，点击中央的“已停止”按钮启动。首次启动系统会弹出“网络连接请求”，点击“确定”允许。通知栏出现钥匙小图标即表示运行正常。</div>
+                </div>
+              </div>
+            
+          </div>
+
+          <h2>二、常见疑难问题排查 (Troubleshooting)</h2>
+          <div class="faq-list">
+            
+              <div class="faq-item">
+                <div class="faq-question"><span>❓ 后台经常被系统杀进程断开？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>在手机系统的“电池优化”中将 Clash 设置为“无限制/允许后台运行”，并在多任务卡片界面下拉加锁保护。</p></div>
+              </div>
+            
+              <div class="faq-item">
+                <div class="faq-question"><span>❓ 国内微信或者淘宝加载变慢？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>确保路由模式处于“规则（Rule）”模式，不要开启“全局（Global）”。规则模式会自动将国内流量直连，丝毫不影响国内App速度。</p></div>
+              </div>
+            
+          </div>
+
+          <h2>三、推荐搭配的稳定机场节点</h2>
+          <p>好的代理软件必须搭配优质节点才能发挥极速体验。您可以参考我们的 <a href="../ranking/overall.html">2026综合排行榜</a> 或尝试 <a href="../recommend/beginner.html">新手入门精选机场</a>。</p>
+        </article>
+      </div>
+    
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>FlyVPN.co 中文机场资讯</h4>
+          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。拒绝虚构测速，拒绝虚假背书。</p>
+        </div>
+        <div class="footer-col">
+          <h5>热门分类</h5>
+          <ul class="footer-links">
+            <li><a href="../recommend/budget.html">性价比机场推荐</a></li>
+            <li><a href="../recommend/premium.html">高端专线机场</a></li>
+            <li><a href="../recommend/beginner.html">新手入门首选</a></li>
+            <li><a href="../recommend/stable.html">晚高峰稳定机场</a></li>
+            <li><a href="../recommend/ai.html">ChatGPT/AI专线</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>排行榜单</h5>
+          <ul class="footer-links">
+            <li><a href="../ranking/overall.html">梯子综合排行榜</a></li>
+            <li><a href="../ranking/value.html">每GB性价比排行</a></li>
+            <li><a href="../ranking/budget.html">低预算便宜榜</a></li>
+            <li><a href="../ranking/stable.html">网络稳定性排行</a></li>
+            <li><a href="../compare/index.html">在线横向比对</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>指南与条款</h5>
+          <ul class="footer-links">
+            <li><a href="../about/index.html">关于我们</a></li>
+            <li><a href="../editorial-policy/index.html">编辑政策与测评规范</a></li>
+            <li><a href="../disclaimer/index.html">免责声明与服务条款</a></li>
+            <li><a href="../privacy-policy/index.html">隐私保护政策</a></li>
+            <li><a href="../contact/index.html">联系反馈</a></li>
+            <li><a href="../sitemap.xml">网站地图 Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-disclaimer">
+          本站仅供技术交流与学术科研网络优化探讨，所载信息均采自各服务商公开资料或抽样测试，请严格遵守您所在地区的法律法规。
+        </div>
+        <div class="footer-copyright">
+          © 2026 FlyVPN.co 保留所有权利。
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

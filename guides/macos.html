@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>macOS苹果电脑机场节点配置教程 - Clash Verge Rev指南 | FlyVPN</title>
+  <meta name="description" content="支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。">
+  <link rel="canonical" href="https://flyvpn.co/guides/macos.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  
+  <!-- Open Graph / Bing & Social -->
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="macOS苹果电脑机场节点配置教程 - Clash Verge Rev指南 | FlyVPN">
+  <meta property="og:description" content="支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。">
+  <meta property="og:url" content="https://flyvpn.co/guides/macos.html">
+  <meta property="og:site_name" content="FlyVPN.co 机场推荐与VPN节点评测">
+  <meta property="og:image" content="https://flyvpn.co/images/og-cover.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="macOS苹果电脑机场节点配置教程 - Clash Verge Rev指南 | FlyVPN">
+  <meta name="twitter:description" content="支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。">
+  
+  <!-- 原生标准 CSS (严格相对路径) -->
+  <link rel="stylesheet" href="../css/style.css">
+  
+  
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="site-logo">
+        <span class="logo-badge">FLY</span> FlyVPN.co
+        <span class="logo-sub">机场推荐与节点评测</span>
+      </a>
+      
+      <button class="menu-toggle" aria-label="切换导航菜单">☰</button>
+      
+      <nav class="site-nav">
+        <a href="../index.html" class="nav-link ">首页</a>
+        <a href="../recommend/index.html" class="nav-link ">机场推荐</a>
+        <a href="../ranking/overall.html" class="nav-link ">综合排行</a>
+        <a href="../review/index.html" class="nav-link ">深度评测</a>
+        <a href="../compare/index.html" class="nav-link ">对比工具</a>
+        <a href="./index.html" class="nav-link active">新手教程</a>
+        <a href="../blog/index.html" class="nav-link ">博客专栏</a>
+        <a href="../compare/index.html" class="nav-cta">选购工具</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    
+      <div class="article-container" style="padding-top: 2rem;">
+        <nav class="breadcrumbs">
+          <span class="breadcrumb-item"><a href="../index.html">首页</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item"><a href="./index.html">教程中心</a></span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item active">MACOS 教程</span>
+        </nav>
+
+        <header class="article-header">
+          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">Mac极客体验</span>
+          <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">macOS 平台机场节点配置教程：Clash Verge Rev 安装、权限授权与配置</h1>
+          <div class="article-meta">
+            <span>支持系统：macOS 12 Monterey / 13 Ventura / 14 Sonoma / 15 Sequoia</span>
+            <span>核心客户端：Clash Verge Rev (支持 Arm64 / x64 原生架构)</span>
+            <span>难度等级：零基础小白友好</span>
+          </div>
+        </header>
+
+        <div class="quick-answer-card">
+          <div class="quick-answer-header">💡 核心配置摘要</div>
+          <div class="quick-answer-body"><p>支持 Apple Silicon (M1/M2/M3/M4) 与 Intel 架构 Mac 电脑，指导配置高性能 Clash 客户端与系统全局代理分流。</p></div>
+        </div>
+
+        <article class="article-content">
+          <h2>一、分步图文操作流程</h2>
+          <div class="guide-steps">
+            
+              <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <div class="step-title">步骤一：下载适配的 DMG 安装包</div>
+                  <div class="step-desc">M芯片用户请下载带有 aarch64/arm64 标识的 DMG 文件，Intel芯片用户下载 x64 版本。拖拽至 Applications 应用程序文件夹。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <div class="step-title">步骤二：安全权限与初次打开</div>
+                  <div class="step-desc">若打开提示“未识别的开发者”，前往“系统设置”→“隐私与安全性”中点击“仍要打开”完成初次启动。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <div class="step-title">步骤三：导入机场订阅并选择内核</div>
+                  <div class="step-desc">在 Profiles 页面输入机场订阅 URL 点击 Import。在 Settings 中推荐安装“Tun Mode（虚拟网卡增强模式）”，全面接管终端命令行流量。</div>
+                </div>
+              </div>
+            
+              <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                  <div class="step-title">步骤四：开启 System Proxy 开始上网</div>
+                  <div class="step-desc">在主界面勾选 System Proxy 开关。状态栏小猫咪图标亮起，Safari与Chrome即可直接访问全球互联网络。</div>
+                </div>
+              </div>
+            
+          </div>
+
+          <h2>二、常见疑难问题排查 (Troubleshooting)</h2>
+          <div class="faq-list">
+            
+              <div class="faq-item">
+                <div class="faq-question"><span>❓ 终端 Terminal 或 Git 命令无法走代理？</span><span>▾</span></div>
+                <div class="faq-answer"><p><strong>解决办法：</strong>在 Clash Verge Rev 中安装并开启 Tun Mode，或者在终端执行 `export https_proxy=http://127.0.0.1:7897` 即可。</p></div>
+              </div>
+            
+          </div>
+
+          <h2>三、推荐搭配的稳定机场节点</h2>
+          <p>好的代理软件必须搭配优质节点才能发挥极速体验。您可以参考我们的 <a href="../ranking/overall.html">2026综合排行榜</a> 或尝试 <a href="../recommend/beginner.html">新手入门精选机场</a>。</p>
+        </article>
+      </div>
+    
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>FlyVPN.co 中文机场资讯</h4>
+          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。拒绝虚构测速，拒绝虚假背书。</p>
+        </div>
+        <div class="footer-col">
+          <h5>热门分类</h5>
+          <ul class="footer-links">
+            <li><a href="../recommend/budget.html">性价比机场推荐</a></li>
+            <li><a href="../recommend/premium.html">高端专线机场</a></li>
+            <li><a href="../recommend/beginner.html">新手入门首选</a></li>
+            <li><a href="../recommend/stable.html">晚高峰稳定机场</a></li>
+            <li><a href="../recommend/ai.html">ChatGPT/AI专线</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>排行榜单</h5>
+          <ul class="footer-links">
+            <li><a href="../ranking/overall.html">梯子综合排行榜</a></li>
+            <li><a href="../ranking/value.html">每GB性价比排行</a></li>
+            <li><a href="../ranking/budget.html">低预算便宜榜</a></li>
+            <li><a href="../ranking/stable.html">网络稳定性排行</a></li>
+            <li><a href="../compare/index.html">在线横向比对</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>指南与条款</h5>
+          <ul class="footer-links">
+            <li><a href="../about/index.html">关于我们</a></li>
+            <li><a href="../editorial-policy/index.html">编辑政策与测评规范</a></li>
+            <li><a href="../disclaimer/index.html">免责声明与服务条款</a></li>
+            <li><a href="../privacy-policy/index.html">隐私保护政策</a></li>
+            <li><a href="../contact/index.html">联系反馈</a></li>
+            <li><a href="../sitemap.xml">网站地图 Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-disclaimer">
+          本站仅供技术交流与学术科研网络优化探讨，所载信息均采自各服务商公开资料或抽样测试，请严格遵守您所在地区的法律法规。
+        </div>
+        <div class="footer-copyright">
+          © 2026 FlyVPN.co 保留所有权利。
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
