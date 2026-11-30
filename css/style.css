@@ -88,12 +88,14 @@ img {
    Header & Navigation
    ========================================================================== */
 .site-header {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .header-inner {
@@ -101,6 +103,7 @@ img {
   align-items: center;
   justify-content: space-between;
   height: 68px;
+  gap: 1.5rem;
 }
 
 .site-logo {
@@ -111,6 +114,8 @@ img {
   font-weight: 800;
   color: var(--text-main);
   letter-spacing: -0.5px;
+  flex-shrink: 0;
+  text-decoration: none;
 }
 
 .logo-badge {
@@ -122,43 +127,69 @@ img {
   font-weight: 700;
 }
 
-.logo-sub {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin-left: 4px;
-}
-
 .site-nav {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 1.25rem;
+  flex: 1;
+  margin-left: 2.25rem;
 }
 
 .nav-link {
-  color: var(--text-muted);
-  font-weight: 600;
+  color: #4b5563;
+  font-weight: 500;
   font-size: 0.95rem;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  transition: all 0.15s ease;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  text-decoration: none;
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover {
   color: var(--primary);
-  background-color: var(--primary-light);
+  background-color: #f0f7ff;
+}
+
+.nav-link.active {
+  color: var(--primary);
+  font-weight: 600;
+  background-color: #eff6ff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .nav-cta {
-  background-color: var(--primary);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   color: #ffffff !important;
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
   font-weight: 600;
+  font-size: 0.92rem;
+  padding: 8px 18px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  text-decoration: none;
 }
 
 .nav-cta:hover {
-  background-color: var(--primary-hover);
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.mobile-nav-cta {
+  display: none;
+}
+
+.desktop-nav-cta {
+  display: inline-flex;
 }
 
 .menu-toggle {
@@ -167,8 +198,14 @@ img {
   border: 1px solid var(--border-color);
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  font-size: 1rem;
+  font-size: 1.1rem;
   cursor: pointer;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.menu-toggle:hover {
+  background-color: var(--bg-alt);
 }
 
 /* ==========================================================================
@@ -947,6 +984,28 @@ img {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1120px) {
+  .site-nav {
+    gap: 0.85rem;
+    margin-left: 1.5rem;
+  }
+  .nav-link {
+    font-size: 0.9rem;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 960px) {
+  .site-nav {
+    gap: 0.45rem;
+    margin-left: 1rem;
+  }
+  .nav-link {
+    font-size: 0.84rem;
+    padding: 4px 6px;
+  }
+}
+
 @media (max-width: 900px) {
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
@@ -960,6 +1019,15 @@ img {
   .menu-toggle {
     display: block;
   }
+  .desktop-nav-cta {
+    display: none;
+  }
+  .mobile-nav-cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    width: 100%;
+    text-align: center;
+  }
   .site-nav {
     display: none;
     position: absolute;
@@ -971,10 +1039,17 @@ img {
     padding: 1rem 1.25rem;
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.5rem;
+    margin-left: 0;
     box-shadow: var(--shadow-lg);
   }
   .site-nav.open {
     display: flex;
+  }
+  .nav-link {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 1rem;
   }
   .hero-title {
     font-size: 1.85rem;

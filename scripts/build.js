@@ -79,8 +79,6 @@ function renderLayout({ currentFile, title, description, canonicalPath, schemaJs
         <span class="logo-badge">FLY</span> FlyVPN.co
       </a>
       
-      <button class="menu-toggle" aria-label="切换导航菜单">☰</button>
-      
       <nav class="site-nav">
         <a href="${navHome}" class="nav-link ${activeNav === 'home' ? 'active' : ''}">首页</a>
         <a href="${navRecommend}" class="nav-link ${activeNav === 'recommend' ? 'active' : ''}">机场推荐</a>
@@ -89,8 +87,13 @@ function renderLayout({ currentFile, title, description, canonicalPath, schemaJs
         <a href="${navCompare}" class="nav-link ${activeNav === 'compare' ? 'active' : ''}">对比工具</a>
         <a href="${navGuides}" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">新手教程</a>
         <a href="${navBlog}" class="nav-link ${activeNav === 'blog' ? 'active' : ''}">博客专栏</a>
-        <a href="${navCompare}" class="nav-cta">选购工具</a>
+        <a href="${navCompare}" class="nav-cta mobile-nav-cta">选购工具</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="${navCompare}" class="nav-cta desktop-nav-cta">选购工具</a>
+        <button class="menu-toggle" aria-label="切换导航菜单">☰</button>
+      </div>
     </div>
   </header>
 
