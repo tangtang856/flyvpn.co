@@ -130,6 +130,44 @@ function renderLayout({ currentFile, title, description, keywords, canonicalPath
         <a href="${navCompare}" class="nav-link ${activeNav === 'compare' ? 'active' : ''}">对比工具</a>
         <a href="${navGuides}" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">新手教程</a>
         <a href="${navBlog}" class="nav-link ${activeNav === 'blog' ? 'active' : ''}">博客专栏</a>
+
+        <!-- 联络我们 (包含 Gmail 与 Telegram 官方直连) -->
+        <div class="nav-contact-wrapper">
+          <button class="nav-contact-btn" id="navContactBtn" aria-expanded="false" aria-haspopup="true">
+            <span class="contact-icon">💬</span> 联络我们 <span class="contact-caret">▾</span>
+          </button>
+          <div class="nav-contact-dropdown" id="navContactDropdown">
+            <div class="contact-dropdown-header">
+              <div class="contact-title">官方联络与商务咨询</div>
+              <div class="contact-subtitle">欢迎投稿纠错、商务合作或节点咨询，24小时内极速响应</div>
+            </div>
+            
+            <div class="contact-methods">
+              <a href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow" class="contact-item tg-item">
+                <div class="contact-item-icon">✈️</div>
+                <div class="contact-item-info">
+                  <div class="contact-item-label">Telegram 官方直连</div>
+                  <div class="contact-item-val">@xintangtang</div>
+                </div>
+                <span class="contact-action-badge">立即沟通 →</span>
+              </a>
+
+              <a href="mailto:xintangtang888@gmail.com" class="contact-item gmail-item">
+                <div class="contact-item-icon">✉️</div>
+                <div class="contact-item-info">
+                  <div class="contact-item-label">官方 Gmail 合作邮箱</div>
+                  <div class="contact-item-val">xintangtang888@gmail.com</div>
+                </div>
+                <span class="contact-action-badge">发送邮件 →</span>
+              </a>
+            </div>
+
+            <div class="contact-dropdown-footer">
+              <a href="${linkContact}">前往独立联络与商务政策页面 →</a>
+            </div>
+          </div>
+        </div>
+
         <a href="${navCompare}" class="nav-cta mobile-nav-cta">选购工具</a>
       </nav>
 
@@ -2290,18 +2328,36 @@ function generateTrustPages() {
           <h1 class="hero-title" style="text-align: left;">联系 FlyVPN.co 团队</h1>
         </header>
         <article class="article-content">
-          <h2>反馈与咨询渠道</h2>
-          <p>我们非常欢迎广大读者提供宝贵的反馈、节点体验报告或商务咨询：</p>
-          <ul>
-            <li><strong>电子邮件：</strong>contact@flyvpn.co</li>
-            <li><strong>GitHub 仓库 Issues：</strong><a href="https://github.com/tangtang856/flyvpn.co/issues" target="_blank" rel="noopener">访问 GitHub 项目页面</a></li>
-          </ul>
+          <h2>官方核心联系与商务合作渠道</h2>
+          <p>我们非常欢迎广大读者提供宝贵的反馈、测试数据勘误、节点体验报告或品牌商务合作。为确保沟通时效，请通过以下官方认证渠道与我们取得直接联络：</p>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 1.5rem 0;">
+            <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: var(--radius-md); padding: 1.5rem;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">✈️</div>
+              <h3 style="margin-bottom: 0.5rem; font-size: 1.15rem; color: var(--text-main);">Telegram 官方直接沟通</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">日常最快响应渠道，适合商务合作对接、急件沟通与实时技术交流。</p>
+              <div style="font-weight: 700; color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem;">@xintangtang</div>
+              <a href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="display: inline-block; padding: 8px 18px; font-size: 0.9rem;">在 Telegram 中发起对话 →</a>
+            </div>
 
-          <h2>商务合作须知</h2>
+            <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 1.5rem;">
+              <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">✉️</div>
+              <h3 style="margin-bottom: 0.5rem; font-size: 1.15rem; color: var(--text-main);">官方 Gmail 合作邮箱</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">正式商业合作、公函往来、详细评测申请与正规合同对接渠道。</p>
+              <div style="font-weight: 700; color: #b91c1c; font-size: 1.05rem; margin-bottom: 1rem; word-break: break-all;">xintangtang888@gmail.com</div>
+              <a href="mailto:xintangtang888@gmail.com" class="btn-secondary" style="display: inline-block; padding: 8px 18px; font-size: 0.9rem; background: #ffffff;">发送邮件给团队 →</a>
+            </div>
+          </div>
+
+          <h2>商务合作与品牌收录须知</h2>
           <p>若您为机场服务商并希望申请收录或评测：</p>
-          <p>1. 您的品牌必须稳定运营至少 6 个月以上，拥有明确的官网协议与服务条款；</p>
-          <p>2. 必须支持灵活的月付周期，不收录纯强制长期年付的商家；</p>
-          <p>3. 接受客观如实的优缺点列举，本站坚决拒绝任何“全五星无缺点”的虚假公关稿。</p>
+          <p>1. <strong>运营资质考核：</strong>您的品牌必须稳定运营至少 6 个月以上，拥有明确的官方用户协议与售后渠道；</p>
+          <p>2. <strong>透明计费原则：</strong>必须支持灵活的月付周期，本站坚决不收录强制长期年付的潜在跑路风险平台；</p>
+          <p>3. <strong>客观独立原则：</strong>所有测评报告均遵循客观独立原则展示真实优缺点，本站坚决拒绝任何虚假或隐瞒缺陷的公关稿件。</p>
+          
+          <h2>代码仓库与开源交流</h2>
+          <p>本站坚持纯静态代码开源与合规建设，若发现网站前端排版 Bug 或有功能改进建议，亦欢迎通过 GitHub Issues 进行技术交流：</p>
+          <p>• <strong>GitHub 仓库 Issues：</strong><a href="https://github.com/tangtang856/flyvpn.co/issues" target="_blank" rel="noopener">https://github.com/tangtang856/flyvpn.co/issues</a></p>
         </article>
       </div>
     `;

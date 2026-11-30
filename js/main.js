@@ -24,4 +24,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // 3. 导航栏「联络我们」点击与失焦关闭
+  const contactBtn = document.getElementById('navContactBtn');
+  const contactWrapper = document.querySelector('.nav-contact-wrapper');
+  if (contactBtn && contactWrapper) {
+    contactBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      contactWrapper.classList.toggle('active');
+      const isActive = contactWrapper.classList.contains('active');
+      contactBtn.setAttribute('aria-expanded', isActive);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!contactWrapper.contains(e.target)) {
+        contactWrapper.classList.remove('active');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 });
