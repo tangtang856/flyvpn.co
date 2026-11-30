@@ -421,8 +421,24 @@ img {
   color: #7dd3fc;
   text-decoration: underline;
 }
-  align-items: center;
-  gap: 4px;
+
+/* 白色卡片容器内的标题与副标题自动高对比度深色规范 */
+[style*="background: #ffffff"] .section-title,
+[style*="background:#ffffff"] .section-title,
+[style*="background: #fff"] .section-title,
+[style*="background: rgba(255, 255, 255"] .section-title,
+.airport-card .section-title,
+.article-content .section-title {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+[style*="background: #ffffff"] .section-subtitle,
+[style*="background:#ffffff"] .section-subtitle,
+[style*="background: #fff"] .section-subtitle,
+[style*="background: rgba(255, 255, 255"] .section-subtitle {
+  color: #475569 !important;
+  text-shadow: none !important;
 }
 
 /* ==========================================================================

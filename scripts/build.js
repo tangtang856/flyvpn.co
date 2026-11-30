@@ -974,8 +974,8 @@ function generateRecommendations() {
 
         <!-- 场景速查矩阵表 -->
         <div style="margin-top: 3.5rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem;">
-          <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.5rem;">💡 6大高频场景与主推品牌速查对照表</h2>
-          <p class="section-subtitle" style="margin-bottom: 1.5rem;">无需逐一翻阅所有套餐，根据您当下的首要核心诉求，直接进入对应专题落地页：</p>
+          <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.5rem; color: #0f172a; text-shadow: none;">💡 6大高频场景与主推品牌速查对照表</h2>
+          <p class="section-subtitle" style="margin-bottom: 1.5rem; color: #475569;">无需逐一翻阅所有套餐，根据您当下的首要核心诉求，直接进入对应专题落地页：</p>
           
           <div class="table-responsive">
             <table class="data-table">
