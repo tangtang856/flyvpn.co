@@ -738,6 +738,46 @@ img {
   box-shadow: 0 0 0 3px var(--primary-light);
 }
 
+/* 对比工具结果矩阵表格：固定布局、均匀分列、允许自然折行，彻底避免右侧截断 */
+#compare-result-matrix .table-responsive {
+  margin: 1rem 0 0 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+#compare-result-matrix .data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+#compare-result-matrix .data-table th,
+#compare-result-matrix .data-table td {
+  white-space: normal !important;
+  word-break: break-word;
+  word-wrap: break-word;
+  vertical-align: middle;
+  padding: 10px 14px;
+  line-height: 1.55;
+  font-size: 0.85rem;
+}
+
+#compare-result-matrix .data-table th:first-child,
+#compare-result-matrix .data-table td:first-child {
+  width: 120px;
+  white-space: nowrap !important;
+  font-weight: 700;
+  color: var(--text-main);
+  background-color: var(--bg-alt);
+  text-align: left;
+}
+
+#compare-result-matrix .data-table td:not(:first-child) {
+  text-align: left;
+}
+
 /* ==========================================================================
    Guide Steps Component
    ========================================================================== */

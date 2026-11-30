@@ -264,8 +264,8 @@ function renderComparison() {
       <table class="data-table">
         <thead>
           <tr>
-            <th style="width: 140px;">比较维度</th>
-            ${selectedAirports.map(a => `<th style="min-width: 200px;"><strong>${a.name}</strong></th>`).join('')}
+            <th style="width: 120px;">比较维度</th>
+            ${selectedAirports.map(a => `<th><strong>${a.name}</strong></th>`).join('')}
           </tr>
         </thead>
         <tbody>

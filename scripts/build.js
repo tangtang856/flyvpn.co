@@ -1801,7 +1801,7 @@ function generateComparePage() {
   const airportOptionsHtml = airports.map(a => `<option value="${a.id}">${a.name} (¥${a.startingPrice}起 - ${a.lineType})</option>`).join('');
 
   const contentHtml = `
-    <div class="container" style="padding-top: 2rem;">
+    <div class="container" style="max-width: 1260px; padding-top: 2rem;">
       <nav class="breadcrumbs">
         <span class="breadcrumb-item"><a href="${rel(currentFile, 'index.html')}">首页</a></span>
         <span class="breadcrumb-separator">/</span>
