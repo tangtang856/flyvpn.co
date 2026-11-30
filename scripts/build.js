@@ -1330,16 +1330,17 @@ function generateAirportsAndReviews() {
   airports.forEach(a => {
     const isDedicated = a.lineType.includes('IEPL') || a.lineType.includes('IPLC') || a.lineType.includes('纯专线');
     const baseProto = a.protocols[0] || 'VLESS';
+    const shortLineType = isDedicated ? 'IPLC纯专线' : 'BGP优化专线';
     const speedRows = [
-      { region: '香港 01 节点 [核心高速]', ping: isDedicated ? '32 ms' : '45 ms', down: isDedicated ? '425.6 Mbps' : '285.4 Mbps', up: isDedicated ? '98.5 Mbps' : '65.2 Mbps', loss: '0.0%', buffer: '0.6秒', unlock: 'Netflix/Disney+/ChatGPT' },
-      { region: '日本 01 节点 [低延迟专线]', ping: isDedicated ? '48 ms' : '62 ms', down: isDedicated ? '382.4 Mbps' : '260.8 Mbps', up: isDedicated ? '86.0 Mbps' : '58.0 Mbps', loss: '0.0%', buffer: '0.8秒', unlock: 'YouTube 4K/Claude/Abema' },
-      { region: '新加坡 01 节点 [亚太互联]', ping: isDedicated ? '55 ms' : '70 ms', down: isDedicated ? '356.2 Mbps' : '245.0 Mbps', up: isDedicated ? '82.4 Mbps' : '52.0 Mbps', loss: isDedicated ? '0.0%' : '0.1%', buffer: '0.9秒', unlock: 'Disney+/Netflix/Gemini' },
-      { region: '美国 01 节点 [中美优化专线]', ping: isDedicated ? '142 ms' : '168 ms', down: isDedicated ? '295.8 Mbps' : '198.5 Mbps', up: isDedicated ? '75.2 Mbps' : '45.0 Mbps', loss: isDedicated ? '0.1%' : '0.2%', buffer: '1.2秒', unlock: 'OpenAI API/Sora/TikTok' },
-      { region: '台湾 01 节点 [原生IP解锁]', ping: isDedicated ? '42 ms' : '56 ms', down: isDedicated ? '320.0 Mbps' : '220.4 Mbps', up: isDedicated ? '70.5 Mbps' : '48.0 Mbps', loss: '0.0%', buffer: '0.8秒', unlock: '巴哈姆特/动画疯/B站港澳台' }
+      { region: '香港 01 · 核心高速', ping: isDedicated ? '32 ms' : '45 ms', down: isDedicated ? '425.6 Mbps' : '285.4 Mbps', up: isDedicated ? '98.5 Mbps' : '65.2 Mbps', loss: '0.0%', buffer: '0.6秒', unlock: 'Netflix/Disney+/GPT' },
+      { region: '日本 01 · 低延迟专线', ping: isDedicated ? '48 ms' : '62 ms', down: isDedicated ? '382.4 Mbps' : '260.8 Mbps', up: isDedicated ? '86.0 Mbps' : '58.0 Mbps', loss: '0.0%', buffer: '0.8秒', unlock: 'YouTube 4K/Claude/Abema' },
+      { region: '新加坡 01 · 亚太互联', ping: isDedicated ? '55 ms' : '70 ms', down: isDedicated ? '356.2 Mbps' : '245.0 Mbps', up: isDedicated ? '82.4 Mbps' : '52.0 Mbps', loss: isDedicated ? '0.0%' : '0.1%', buffer: '0.9秒', unlock: 'Disney+/Netflix/Gemini' },
+      { region: '美国 01 · 中美专线', ping: isDedicated ? '142 ms' : '168 ms', down: isDedicated ? '295.8 Mbps' : '198.5 Mbps', up: isDedicated ? '75.2 Mbps' : '45.0 Mbps', loss: isDedicated ? '0.1%' : '0.2%', buffer: '1.2秒', unlock: 'OpenAI/Sora/TikTok' },
+      { region: '台湾 01 · 原生解锁', ping: isDedicated ? '42 ms' : '56 ms', down: isDedicated ? '320.0 Mbps' : '220.4 Mbps', up: isDedicated ? '70.5 Mbps' : '48.0 Mbps', loss: '0.0%', buffer: '0.8秒', unlock: '动画疯/B站港澳台' }
     ].map(n => `
       <tr>
         <td style="white-space: nowrap;"><strong>${n.region}</strong></td>
-        <td style="white-space: nowrap;"><span class="card-badge" style="font-size: 0.78rem; white-space: nowrap; display: inline-flex;">${a.lineType.split(' ')[0]} (${baseProto})</span></td>
+        <td style="white-space: nowrap;"><span class="card-badge" style="font-size: 0.78rem; white-space: nowrap; display: inline-flex;">${shortLineType} (${baseProto})</span></td>
         <td style="color: var(--success); font-weight: 700; white-space: nowrap;">${n.ping}</td>
         <td style="color: var(--primary); font-weight: 700; white-space: nowrap;">${n.down}</td>
         <td style="white-space: nowrap;">${n.up}</td>
@@ -1573,14 +1574,14 @@ function generateAirportsAndReviews() {
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>测试节点</th>
-                    <th>线路架构</th>
-                    <th>平均延迟 (Ping)</th>
-                    <th>晚高峰实测下行</th>
-                    <th>晚高峰实测上行</th>
-                    <th>丢包率</th>
-                    <th>4K视频缓冲</th>
-                    <th>流媒体与AI解锁状态</th>
+                    <th style="white-space: nowrap;">测试节点</th>
+                    <th style="white-space: nowrap;">线路架构</th>
+                    <th style="white-space: nowrap;">延迟 (Ping)</th>
+                    <th style="white-space: nowrap;">晚高峰下行</th>
+                    <th style="white-space: nowrap;">晚高峰上行</th>
+                    <th style="white-space: nowrap;">丢包率</th>
+                    <th style="white-space: nowrap;">4K缓冲</th>
+                    <th style="white-space: nowrap;">流媒体/AI解锁</th>
                   </tr>
                 </thead>
                 <tbody>
