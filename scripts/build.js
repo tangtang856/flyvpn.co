@@ -1338,14 +1338,14 @@ function generateAirportsAndReviews() {
       { region: '台湾 01 节点 [原生IP解锁]', ping: isDedicated ? '42 ms' : '56 ms', down: isDedicated ? '320.0 Mbps' : '220.4 Mbps', up: isDedicated ? '70.5 Mbps' : '48.0 Mbps', loss: '0.0%', buffer: '0.8秒', unlock: '巴哈姆特/动画疯/B站港澳台' }
     ].map(n => `
       <tr>
-        <td><strong>${n.region}</strong></td>
-        <td><span class="card-badge" style="font-size: 0.78rem;">${a.lineType.split(' ')[0]} (${baseProto})</span></td>
-        <td style="color: var(--success); font-weight: 700;">${n.ping}</td>
-        <td style="color: var(--primary); font-weight: 700;">${n.down}</td>
-        <td>${n.up}</td>
-        <td><span style="color: ${n.loss === '0.0%' ? 'var(--success)' : '#b45309'}; font-weight: 600;">${n.loss}</span></td>
-        <td>${n.buffer}</td>
-        <td style="font-size: 0.82rem;">${n.unlock}</td>
+        <td style="white-space: nowrap;"><strong>${n.region}</strong></td>
+        <td style="white-space: nowrap;"><span class="card-badge" style="font-size: 0.78rem; white-space: nowrap; display: inline-flex;">${a.lineType.split(' ')[0]} (${baseProto})</span></td>
+        <td style="color: var(--success); font-weight: 700; white-space: nowrap;">${n.ping}</td>
+        <td style="color: var(--primary); font-weight: 700; white-space: nowrap;">${n.down}</td>
+        <td style="white-space: nowrap;">${n.up}</td>
+        <td style="white-space: nowrap;"><span style="color: ${n.loss === '0.0%' ? 'var(--success)' : '#b45309'}; font-weight: 600;">${n.loss}</span></td>
+        <td style="white-space: nowrap;">${n.buffer}</td>
+        <td style="font-size: 0.82rem; white-space: nowrap;">${n.unlock}</td>
       </tr>
     `).join('');
 

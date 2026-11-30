@@ -88,7 +88,7 @@ img {
 }
 
 .article-container {
-  max-width: 980px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -472,6 +472,9 @@ img {
   border-radius: var(--radius-sm);
   background-color: var(--primary-light);
   color: var(--primary);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
 }
 
 .card-badge.tested {
@@ -644,11 +647,12 @@ img {
 }
 
 .data-table td {
-  padding: 11px 12px;
+  padding: 11px 14px;
   border-bottom: 1px solid var(--border-color);
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   line-height: 1.45;
+  white-space: nowrap;
 }
 
 .data-table tr:last-child td {
