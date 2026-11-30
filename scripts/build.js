@@ -893,21 +893,25 @@ function generateHome() {
 
 // 生成推荐专题聚合页与6大子页面
 function generateRecommendations() {
-  // 1. recommend/index.html 聚合页
+  // 1. recommend/index.html 聚合页 (按需精准决策中心，与首页完全区分主题)
   {
     const currentFile = 'recommend/index.html';
-    const title = '2026优质VPN推荐与机场节点选购指南 - 全场景翻墙梯子精选 | FlyVPN';
-    const description = '根据不同使用场景为您精准推荐优质翻墙机场节点，涵盖低预算性价比、企业级IPLC专线、小白新手入门、晚高峰不卡顿、流媒体4K及ChatGPT AI大模型解锁专线。';
+    const title = '科学上网按需选购专题中心 - 六大核心场景精准匹配指南 | FlyVPN';
+    const description = 'FlyVPN 全场景科学上网决策导航：系统细分六大核心使用场景，涵盖平民低预算大流量、企业级物理专线、零基础小白上手、晚高峰抗封锁防卡顿、ChatGPT/Claude纯净原生IP及全球4K流媒体解锁方案，按需索骥拒绝花冤枉钱。';
+    const keywords = '科学上网专题, 按需选购梯子, 场景化机场推荐, 机场落地页, 4K流媒体机场, AI大模型专线, 新手翻墙方案, 性价比机场专题';
     
     const topicCardsHtml = Object.values(contentData.recommendTopics).map(t => {
       const topicUrl = rel(currentFile, `recommend/${t.slug}.html`);
       return `
         <div class="topic-card">
-          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">${t.badge}</span>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span class="card-badge tested" style="width: fit-content;">${t.badge}</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">专题落地页</span>
+          </div>
           <h3 class="topic-title"><a href="${topicUrl}">${t.h1}</a></h3>
           <p class="topic-desc">${t.description}</p>
-          <div style="margin-top: 1rem;">
-            <a href="${topicUrl}" class="btn-primary" style="display: inline-block;">进入专题评测 →</a>
+          <div style="margin-top: 1.25rem;">
+            <a href="${topicUrl}" class="btn-primary" style="display: inline-block; padding: 7px 16px; font-size: 0.88rem;">查看该场景评测与推荐 →</a>
           </div>
         </div>
       `;
@@ -918,16 +922,82 @@ function generateRecommendations() {
         <nav class="breadcrumbs">
           <span class="breadcrumb-item"><a href="${rel(currentFile, 'index.html')}">首页</a></span>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-item active">机场推荐专题</span>
+          <span class="breadcrumb-item active">场景选购专题库</span>
         </nav>
 
         <div class="article-header">
-          <h1 class="hero-title" style="text-align: left; margin-bottom: 0.5rem;">2026 优质VPN推荐与机场节点选购专题中心</h1>
-          <p class="section-subtitle" style="font-size: 1.05rem;">根据您的实际预算、网络场景与核心诉求，直达最契合的科学上网梯子方案</p>
+          <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">🎯 场景决策导航矩阵</span>
+          <h1 class="hero-title" style="text-align: left; margin-bottom: 0.5rem;">科学上网梯子按需选购专题中心</h1>
+          <p class="section-subtitle" style="font-size: 1.05rem;">拒绝盲目跟风与试错成本：从极致低预算、企业物理专线到流媒体4K追剧与AI大模型，按需定位最契合的落地方案</p>
         </div>
 
+        <!-- 场景快速导航卡片 -->
         <div class="cards-grid" style="margin-top: 2rem;">
           ${topicCardsHtml}
+        </div>
+
+        <!-- 场景速查矩阵表 -->
+        <div style="margin-top: 3.5rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem;">
+          <h2 class="section-title" style="font-size: 1.35rem; margin-bottom: 0.5rem;">💡 6大高频场景与主推品牌速查对照表</h2>
+          <p class="section-subtitle" style="margin-bottom: 1.5rem;">无需逐一翻阅所有套餐，根据您当下的首要核心诉求，直接进入对应专题落地页：</p>
+          
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>使用场景需求</th>
+                  <th>核心痛点与考量指标</th>
+                  <th>标杆推荐品牌</th>
+                  <th>起步资费</th>
+                  <th>对应专题</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>超低预算 / 大流量</strong></td>
+                  <td>单GB成本极低、月付试错无压力、不限时备用</td>
+                  <td>微风网络 Breezenet、飞V</td>
+                  <td style="color: var(--danger); font-weight: 700;">¥4.9 ~ ¥8 起/月</td>
+                  <td><a href="${rel(currentFile, 'recommend/budget.html')}" class="view-all-link">高性价比专题 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>企业办公 / 晚高峰专线</strong></td>
+                  <td>物理内网IPLC/IEPL、零丢包极低延迟、不过防火墙</td>
+                  <td>隐形人、闪跃 FlashLeap</td>
+                  <td style="color: var(--danger); font-weight: 700;">¥24 起/月</td>
+                  <td><a href="${rel(currentFile, 'recommend/premium.html')}" class="view-all-link">高端专线专题 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>零基础小白新手</strong></td>
+                  <td>傻瓜一键导入客户端、无需折腾规则、客服指引</td>
+                  <td>微风网络、飞猫云</td>
+                  <td style="color: var(--danger); font-weight: 700;">¥7 ~ ¥8 起/月</td>
+                  <td><a href="${rel(currentFile, 'recommend/beginner.html')}" class="view-all-link">新手入门专题 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>高可用稳定优先</strong></td>
+                  <td>BGP多线容灾入口、敏感时期抗封锁、多端并发</td>
+                  <td>暮光网络、跨界、灵猫</td>
+                  <td style="color: var(--danger); font-weight: 700;">¥20 ~ ¥25 起/月</td>
+                  <td><a href="${rel(currentFile, 'recommend/stable.html')}" class="view-all-link">稳定优先专题 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>AI生产力 / 纯净IP</strong></td>
+                  <td>ChatGPT 4o / Claude 3.7 原生解锁、防403风控</td>
+                  <td>隐形人、微风网络</td>
+                  <td style="color: var(--danger); font-weight: 700;">¥8 ~ ¥24 起/月</td>
+                  <td><a href="${rel(currentFile, 'recommend/ai.html')}" class="view-all-link">AI模型专线专题 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>4K/8K 极限流媒体</strong></td>
+                  <td>Netflix非自制剧全区、Disney+、单线程超大吞吐</td>
+                  <td>浪网 WaveNet、灵猫</td>
+                  <td style="color: var(--danger); font-weight: 700;">¥25 ~ ¥30 起/月</td>
+                  <td><a href="${rel(currentFile, 'recommend/streaming.html')}" class="view-all-link">流媒体解锁专题 →</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     `;
@@ -936,6 +1006,7 @@ function generateRecommendations() {
       currentFile,
       title,
       description,
+      keywords,
       canonicalPath: 'recommend/index.html',
       contentHtml,
       activeNav: 'recommend'
