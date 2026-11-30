@@ -406,13 +406,13 @@ function generateHome() {
         </div>
 
         <div class="magazine-layout">
-          <!-- 左侧：年度年度综合标杆巨幅卡片 -->
+          <!-- 左侧：年度综合标杆巨幅卡片 -->
           <div class="spotlight-card">
             <div class="spotlight-eyebrow">
               <span>👑 2026 年度综合标杆推荐</span>
-              <span style="background: #fef08a; color: #854d0e; padding: 2px 8px; border-radius: 9999px; font-weight: 700;">★ 9.6 极高信誉</span>
+              <span style="background: #fef08a; color: #854d0e; padding: 2px 8px; border-radius: 9999px; font-weight: 700;">★ ${top1.rating} 极高评价</span>
             </div>
-            <h3 class="spotlight-title">${top1.name} · 企业级 IEPL 物理纯专线</h3>
+            <h3 class="spotlight-title">${top1.name} · ${top1.tagline.split('·')[0].trim()}</h3>
             <p class="spotlight-tagline">${top1.tagline}</p>
             <p class="spotlight-desc">${top1.description}</p>
 
@@ -437,7 +437,7 @@ function generateHome() {
 
             <div class="spotlight-tags">
               ${top1.advantages.slice(0, 3).map(adv => `<span class="spotlight-tag">✓ ${adv}</span>`).join('')}
-              <span class="spotlight-tag">✓ 提供Shadowrocket独享/共享小火箭ID</span>
+              <span class="spotlight-tag">✓ 全平台客户端规则配置指南</span>
             </div>
 
             <div class="spotlight-actions">
