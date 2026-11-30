@@ -10,6 +10,46 @@ const airports = require(path.join(ROOT_DIR, 'data/airports.js'));
 const contentData = require(path.join(ROOT_DIR, 'data/content.js'));
 
 // 计算两个文件之间的精准相对路径
+
+// 智能内链网注入助手：在文章段落中自然注入核心落地页与品牌评测内链
+function injectSmartLinks(text, currentFile) {
+  const linkTargets = [
+    { name: '微风网络 Breezenet', url: 'review/breezenet.html' },
+    { name: '微风网络', url: 'review/breezenet.html' },
+    { name: '暮光网络', url: 'review/muguang.html' },
+    { name: '飞猫云', url: 'review/feimaoyun.html' },
+    { name: '闪跃 FlashLeap', url: 'review/flashleap.html' },
+    { name: '闪跃', url: 'review/flashleap.html' },
+    { name: '隐形人', url: 'review/yinxingren.html' },
+    { name: '浪网 WaveNet', url: 'review/wavenet.html' },
+    { name: '飞V', url: 'review/feiv.html' },
+    { name: '综合排行榜', url: 'ranking/overall.html' },
+    { name: '梯子综合排行', url: 'ranking/overall.html' },
+    { name: '横向对比工具', url: 'compare/index.html' },
+    { name: 'IPLC专线', url: 'glossary/line-types.html' },
+    { name: 'IEPL专线', url: 'glossary/line-types.html' },
+    { name: 'Shadowrocket', url: 'guides/ios.html' },
+    { name: '小火箭', url: 'guides/ios.html' },
+    { name: 'Clash Verge Rev', url: 'guides/windows.html' },
+    { name: 'v2rayN', url: 'guides/windows.html' },
+    { name: 'Surfboard', url: 'guides/android.html' },
+    { name: '高性价比机场', url: 'recommend/budget.html' },
+    { name: '高端专线机场', url: 'recommend/premium.html' },
+    { name: '新手入门机场', url: 'recommend/beginner.html' },
+    { name: 'AI模型专线', url: 'recommend/ai.html' },
+    { name: '4K流媒体解锁', url: 'recommend/streaming.html' }
+  ];
+
+  let res = text;
+  for (const item of linkTargets) {
+    const targetUrl = rel(currentFile, item.url);
+    if (!currentFile.endsWith(item.url) && res.includes(item.name) && !res.includes('>' + item.name + '<')) {
+      res = res.replace(item.name, '<a href="' + targetUrl + '" style="text-decoration: underline; color: var(--primary); font-weight: 600;">' + item.name + '</a>');
+    }
+  }
+  return res;
+}
+
 function rel(fromFile, toFile) {
   const fromDir = path.dirname(fromFile);
   let relativePath = path.relative(fromDir, toFile).replace(/\\/g, '/');
@@ -1430,6 +1470,18 @@ function generateAirportsAndReviews() {
             <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-light);">
               声明：本文评测基于服务商公开披露资料与测试周期内的抽样验证结果。网络表现因用户本地宽带运营商（电信/联通/移动）及地理区域存在客观差异，请以自身实际体验为准。
             </div>
+
+            <!-- 上一家 / 下一家 机场评测翻页导航 -->
+            <nav class="post-pagination">
+              <a href="${rel(currentFile, `review/${airports[(airports.findIndex(air => air.id === a.id) - 1 + airports.length) % airports.length].slug}.html`)}" class="pagination-card prev">
+                <span class="pagination-label">← 上一家机场评测</span>
+                <span class="pagination-title">${airports[(airports.findIndex(air => air.id === a.id) - 1 + airports.length) % airports.length].name}</span>
+              </a>
+              <a href="${rel(currentFile, `review/${airports[(airports.findIndex(air => air.id === a.id) + 1) % airports.length].slug}.html`)}" class="pagination-card next">
+                <span class="pagination-label">下一家机场评测 →</span>
+                <span class="pagination-title">${airports[(airports.findIndex(air => air.id === a.id) + 1) % airports.length].name}</span>
+              </a>
+            </nav>
           </article>
 
           <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -1602,9 +1654,24 @@ function generateGuides() {
     }));
   }
 
-  // guides/[slug].html
-  Object.values(contentData.guides).forEach(g => {
+  // guides/[slug].html (带 上一篇/下一篇 翻页导航 + 关联客户端教程)
+  const guidesList = Object.values(contentData.guides);
+  guidesList.forEach((g, idx) => {
     const currentFile = `guides/${g.slug}.html`;
+
+    // 翻页导航 (上一篇 / 下一篇)
+    const prevGuide = idx > 0 ? guidesList[idx - 1] : guidesList[guidesList.length - 1];
+    const nextGuide = idx < guidesList.length - 1 ? guidesList[idx + 1] : guidesList[0];
+    const prevUrl = rel(currentFile, `guides/${prevGuide.slug}.html`);
+    const nextUrl = rel(currentFile, `guides/${nextGuide.slug}.html`);
+
+    // 关联推荐教程
+    let relatedGuides = guidesList.filter(item => item.slug !== g.slug && (item.system === g.system || item.software === g.software));
+    if (relatedGuides.length < 3) {
+      const others = guidesList.filter(item => item.slug !== g.slug && !relatedGuides.includes(item));
+      relatedGuides = relatedGuides.concat(others);
+    }
+    relatedGuides = relatedGuides.slice(0, 3);
 
     const contentHtml = `
       <div class="article-container" style="padding-top: 2rem;">
@@ -1634,9 +1701,9 @@ function generateGuides() {
         <article class="article-content">
           <h2>一、分步图文操作流程</h2>
           <div class="guide-steps">
-            ${g.steps.map((st, idx) => `
+            ${g.steps.map((st, sIdx) => `
               <div class="step-card">
-                <div class="step-number">${idx + 1}</div>
+                <div class="step-number">${sIdx + 1}</div>
                 <div class="step-content">
                   <div class="step-title">${st.title}</div>
                   <div class="step-desc">${st.desc}</div>
@@ -1656,7 +1723,49 @@ function generateGuides() {
           </div>
 
           <h2>三、推荐搭配的稳定机场节点</h2>
-          <p>好的代理软件必须搭配优质节点才能发挥极速体验。您可以参考我们的 <a href="${rel(currentFile, 'ranking/overall.html')}">2026综合排行榜</a> 或尝试 <a href="${rel(currentFile, 'recommend/beginner.html')}">新手入门精选机场</a>。</p>
+          <p>好的代理客户端必须搭配稳定高速的物理专线节点才能发挥极致体验。推荐优先选择 <a href="${rel(currentFile, 'review/breezenet.html')}">微风网络 Breezenet</a>（性价比首选）、<a href="${rel(currentFile, 'review/yinxingren.html')}">隐形人</a>（IEPL纯专线）或参考我们的 <a href="${rel(currentFile, 'ranking/overall.html')}">2026综合排行榜</a>。</p>
+
+          <!-- 快速探索导流横幅 -->
+          <div class="article-discovery-banner">
+            <div>
+              <strong style="color: var(--primary); font-size: 1.05rem;">🎯 教程遇到疑问？一键横向比对更多方案</strong>
+              <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                进入在线横向对比工具，支持多协议节点参数对比与测速延迟横评。
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <a href="${rel(currentFile, 'compare/index.html')}" class="btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">横向对比工具 →</a>
+              <a href="${rel(currentFile, 'ranking/overall.html')}" class="btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">综合排行榜</a>
+            </div>
+          </div>
+
+          <!-- 教程上一篇 / 下一篇 翻页导航 -->
+          <nav class="post-pagination">
+            <a href="${prevUrl}" class="pagination-card prev">
+              <span class="pagination-label">← 上一篇教程</span>
+              <span class="pagination-title">${prevGuide.h1}</span>
+            </a>
+            <a href="${nextUrl}" class="pagination-card next">
+              <span class="pagination-label">下一篇教程 →</span>
+              <span class="pagination-title">${nextGuide.h1}</span>
+            </a>
+          </nav>
+
+          <!-- 推荐相关教程 -->
+          <div class="related-posts-section">
+            <div class="related-posts-title">📱 推荐相关进阶教程</div>
+            <div class="related-posts-grid">
+              ${relatedGuides.map(relG => `
+                <a href="${rel(currentFile, `guides/${relG.slug}.html`)}" class="related-post-card">
+                  <div>
+                    <span class="card-badge" style="font-size: 0.72rem; padding: 2px 6px; margin-bottom: 0.5rem; display: inline-block;">${relG.system}</span>
+                    <div class="related-post-title">${relG.h1}</div>
+                  </div>
+                  <div class="related-post-meta">${relG.software} · 小白友好</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
         </article>
       </div>
     `;
@@ -1741,9 +1850,23 @@ function generateBlog() {
     }));
   }
 
-  // blog/[slug].html
-  contentData.articles.forEach(art => {
+// blog/[slug].html (带 上一篇/下一篇 翻页导航 + 深度相关推荐阅读 + 智能内链)
+  contentData.articles.forEach((art, idx) => {
     const currentFile = `blog/${art.slug}.html`;
+
+    // 翻页导航 (上一篇 / 下一篇)
+    const prevArt = idx > 0 ? contentData.articles[idx - 1] : contentData.articles[contentData.articles.length - 1];
+    const nextArt = idx < contentData.articles.length - 1 ? contentData.articles[idx + 1] : contentData.articles[0];
+    const prevUrl = rel(currentFile, `blog/${prevArt.slug}.html`);
+    const nextUrl = rel(currentFile, `blog/${nextArt.slug}.html`);
+
+    // 同类相关推荐阅读 (取同分类下其他 3 篇，不足则补充)
+    let relatedArticles = contentData.articles.filter(a => a.category === art.category && a.slug !== art.slug);
+    if (relatedArticles.length < 3) {
+      const others = contentData.articles.filter(a => a.slug !== art.slug && !relatedArticles.includes(a));
+      relatedArticles = relatedArticles.concat(others);
+    }
+    relatedArticles = relatedArticles.slice(0, 3);
 
     const schemaJson = {
       "@context": "https://schema.org",
@@ -1778,7 +1901,7 @@ function generateBlog() {
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item"><a href="${rel(currentFile, 'blog/index.html')}">博客专栏</a></span>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-item active">${art.category}</span>
+          <span class="breadcrumb-item active"><a href="${rel(currentFile, 'blog/index.html')}">${art.category}</a></span>
         </nav>
 
         <header class="article-header">
@@ -1800,11 +1923,51 @@ function generateBlog() {
         <article class="article-content">
           ${art.contentSections.map(sec => `
             <h2>${sec.h2}</h2>
-            <p>${sec.p}</p>
+            <p>${injectSmartLinks(sec.p, currentFile)}</p>
           `).join('')}
 
-          <h2>相关阅读与推荐专题</h2>
-          <p>了解完本篇内容后，您可以继续浏览我们的 <a href="${rel(currentFile, 'ranking/overall.html')}">2026梯子综合排行榜</a>，或者通过 <a href="${rel(currentFile, 'compare/index.html')}">机场横向对比工具</a> 在线比对各家专线参数。</p>
+          <!-- 快速探索导流横幅 -->
+          <div class="article-discovery-banner">
+            <div>
+              <strong style="color: var(--primary); font-size: 1.05rem;">💡 正在寻找稳定好用的科学上网梯子？</strong>
+              <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                查看 2026 最新核验的 14 家高性价比机场横评，低至 ¥4.9/月起，晚高峰物理专线不卡顿。
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <a href="${rel(currentFile, 'ranking/overall.html')}" class="btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">查看综合排行榜 →</a>
+              <a href="${rel(currentFile, 'compare/index.html')}" class="btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">横向比对工具</a>
+              <a href="${rel(currentFile, 'guides/index.html')}" class="btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">客户端教程</a>
+            </div>
+          </div>
+
+          <!-- 文章上一篇 / 下一篇 翻页导航 -->
+          <nav class="post-pagination">
+            <a href="${prevUrl}" class="pagination-card prev">
+              <span class="pagination-label">← 上一篇博文</span>
+              <span class="pagination-title">${prevArt.h1}</span>
+            </a>
+            <a href="${nextUrl}" class="pagination-card next">
+              <span class="pagination-label">下一篇博文 →</span>
+              <span class="pagination-title">${nextArt.h1}</span>
+            </a>
+          </nav>
+
+          <!-- 延伸推荐阅读 -->
+          <div class="related-posts-section">
+            <div class="related-posts-title">📚 同类推荐深度阅读</div>
+            <div class="related-posts-grid">
+              ${relatedArticles.map(relArt => `
+                <a href="${rel(currentFile, `blog/${relArt.slug}.html`)}" class="related-post-card">
+                  <div>
+                    <span class="card-badge" style="font-size: 0.72rem; padding: 2px 6px; margin-bottom: 0.5rem; display: inline-block;">${relArt.category}</span>
+                    <div class="related-post-title">${relArt.h1}</div>
+                  </div>
+                  <div class="related-post-meta">阅读需 ${relArt.readTime} · ${relArt.updatedDate}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
         </article>
       </div>
     `;
@@ -1868,9 +2031,16 @@ function generateGlossary() {
     }));
   }
 
-  // glossary/[slug].html
-  contentData.glossary.forEach(g => {
+  // glossary/[slug].html (带 上一篇/下一篇 翻页导航 + 关联百科词条)
+  contentData.glossary.forEach((g, idx) => {
     const currentFile = `glossary/${g.slug}.html`;
+
+    const prevG = idx > 0 ? contentData.glossary[idx - 1] : contentData.glossary[contentData.glossary.length - 1];
+    const nextG = idx < contentData.glossary.length - 1 ? contentData.glossary[idx + 1] : contentData.glossary[0];
+    const prevUrl = rel(currentFile, `glossary/${prevG.slug}.html`);
+    const nextUrl = rel(currentFile, `glossary/${nextG.slug}.html`);
+
+    const relatedGlossary = contentData.glossary.filter(item => item.slug !== g.slug).slice(0, 3);
 
     const contentHtml = `
       <div class="article-container" style="padding-top: 2rem;">
@@ -1900,7 +2070,49 @@ function generateGlossary() {
           ${g.content}
 
           <h2>关联技术与实战专题</h2>
-          <p>了解更多实际应用，请查阅我们的 <a href="${rel(currentFile, 'recommend/premium.html')}">高端专线机场推荐</a> 或 <a href="${rel(currentFile, 'guides/index.html')}">全平台客户端使用教程</a>。</p>
+          <p>了解更多实际应用，请查阅我们的 <a href="${rel(currentFile, 'recommend/premium.html')}">高端专线机场推荐</a>、<a href="${rel(currentFile, 'ranking/overall.html')}">2026综合排行榜</a> 或 <a href="${rel(currentFile, 'guides/index.html')}">全平台客户端使用教程</a>。</p>
+
+          <!-- 快速探索导流横幅 -->
+          <div class="article-discovery-banner">
+            <div>
+              <strong style="color: var(--primary); font-size: 1.05rem;">💡 正在寻找稳定好用的科学上网梯子？</strong>
+              <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                查看 2026 最新核验的 14 家高性价比机场横评，低至 ¥4.9/月起，晚高峰物理专线不卡顿。
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <a href="${rel(currentFile, 'ranking/overall.html')}" class="btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">查看综合排行榜 →</a>
+              <a href="${rel(currentFile, 'compare/index.html')}" class="btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">横向比对工具</a>
+            </div>
+          </div>
+
+          <!-- 百科词条上一篇 / 下一篇 翻页导航 -->
+          <nav class="post-pagination">
+            <a href="${prevUrl}" class="pagination-card prev">
+              <span class="pagination-label">← 上一个知识百科词条</span>
+              <span class="pagination-title">${prevG.h1}</span>
+            </a>
+            <a href="${nextUrl}" class="pagination-card next">
+              <span class="pagination-label">下一个知识百科词条 →</span>
+              <span class="pagination-title">${nextG.h1}</span>
+            </a>
+          </nav>
+
+          <!-- 延伸推荐阅读 -->
+          <div class="related-posts-section">
+            <div class="related-posts-title">📖 更多核心术语解析</div>
+            <div class="related-posts-grid">
+              ${relatedGlossary.map(relG => `
+                <a href="${rel(currentFile, `glossary/${relG.slug}.html`)}" class="related-post-card">
+                  <div>
+                    <span class="card-badge" style="font-size: 0.72rem; padding: 2px 6px; margin-bottom: 0.5rem; display: inline-block;">${relG.category}</span>
+                    <div class="related-post-title">${relG.h1}</div>
+                  </div>
+                  <div class="related-post-meta">${relG.term} · ${relG.updatedDate}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
         </article>
       </div>
     `;
