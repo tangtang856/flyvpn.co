@@ -930,22 +930,38 @@ img {
 }
 
 /* ==========================================================================
-   Topic Grid
+   Topic Grid & Encyclopedia Grid
    ========================================================================== */
-.topic-grid {
+.topic-grid,
+.encyclopedia-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .topic-grid,
+  .encyclopedia-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .topic-grid,
+  .encyclopedia-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .topic-card {
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 1.5rem 1.25rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   transition: all 0.2s ease;
 }
 
