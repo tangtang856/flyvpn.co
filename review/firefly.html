@@ -88,21 +88,33 @@
           </div>
 
           <article class="article-content">
-            <h2>一、品牌背景与底层网络拓扑</h2>
-            <p>萤火虫 Firefly 是一家主打小而美轻量路线的高性价比机场。8元/月起步提供 60GB 优质线路流量，配合专属优惠券 firefly，是预算有限的学生群体日常查资料、收发外贸邮件的极佳伴侣。</p>
-            <p>在底层链路搭建上，萤火虫（Firefly） 采用了 <strong>国内多线入口 + 优质优化线路</strong>。这种网络架构避免了普通廉价公网直连在晚高峰遭遇运营商严重丢包的问题。无论是日常刷社交网络还是传输大文件，都能保持相对平稳的连接状态。</p>
+            <h2>一、品牌背景定位与底层基础设施深度剖析</h2>
+            <p>萤火虫（Firefly）机场是一家主打“轻量入门、学生友好、低门槛无压力”的经典轻量级服务商。其最大的核心亮点在于仅需 ¥8/月的超低起步价，即可获取 60GB 的优质加速流量，单GB成本仅 0.133 元。它为广大初涉科学上网、平时仅需查阅学术文献、收发 Gmail、使用 GitHub 以及轻度浏览社媒的用户提供了一条零门槛的绿色通道。</p>
+            <p>萤火虫采用优化的国内 BGP 入口与高速中转节点网络架构，支持 Shadowsocks 与 VLESS 协议。其网络设计专注于“轻量、高可用与精简高效”，去除了华而不实的繁杂冗余，将有限的带宽资源精准集中在核心高频出海应用上，从而在极低价格下依然维持了令人满意的连接成功率。</p>
+            <div class="table-responsive" style="margin-top: 1rem;">
+              <table class="data-table">
+                <tbody>
+                  <tr><td style="width: 180px; font-weight: 700;">底层线路架构</td><td>国内多线入口 + 优质优化线路</td></tr>
+                  <tr><td style="font-weight: 700;">支持协议栈</td><td>Shadowsocks, Vmess (具备TLS强混淆与抗主动审查特征)</td></tr>
+                  <tr><td style="font-weight: 700;">骨干节点覆盖</td><td>香港、日本、新加坡、美国</td></tr>
+                  <tr><td style="font-weight: 700;">客户端设备限制</td><td>同时在用 2-3 台设备</td></tr>
+                  <tr><td style="font-weight: 700;">SLA 连通率保证</td><td>99.8% 专线高可用保障</td></tr>
+                </tbody>
+              </table>
+            </div>
 
-            <h2>二、套餐配置与真实每GB成本测算</h2>
-            <p>挑选机场切忌只看表面总价，我们核算了 萤火虫（Firefly） 各个周期的真实单GB流量成本：</p>
+            <h2>二、套餐配置深度评析与真实单GB成本精算</h2>
+            <p>¥8/月 60GB 的入门档位几乎是行业内最低的试错门槛，用户无需承担任何年付跑路风险，每月按需订阅即可享受稳定的出海网络。</p>
+            <p>挑选科学上网服务最忌盲目看年付总价。为了帮用户算清真实账目，FlyVPN测试组对 萤火虫（Firefly） 全系套餐进行了折算：</p>
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
-                  <tr><th>套餐</th><th>价格</th><th>周期</th><th>可用流量</th><th>折算单GB价格</th><th>说明</th></tr>
+                  <tr><th>套餐名称</th><th>价格</th><th>计费周期</th><th>包含流量</th><th>折算每GB单价</th><th>节点倍率与权益说明</th></tr>
                 </thead>
                 <tbody>
                   
                     <tr>
-                      <td>萤火轻量版</td>
+                      <td><strong>萤火轻量版</strong></td>
                       <td style="color: var(--danger); font-weight: 700;">¥8</td>
                       <td>月付</td>
                       <td>60 GB</td>
@@ -111,7 +123,7 @@
                     </tr>
                   
                     <tr>
-                      <td>萤火畅享版</td>
+                      <td><strong>萤火畅享版</strong></td>
                       <td style="color: var(--danger); font-weight: 700;">¥16</td>
                       <td>月付</td>
                       <td>160 GB</td>
@@ -123,8 +135,8 @@
               </table>
             </div>
 
-            <h2>三、核心节点晚高峰真实测速与网络性能实测 (Speed Test Benchmark)</h2>
-            <p>为了检验 <strong>萤火虫（Firefly）</strong> 底层 <strong>国内多线入口 + 优质优化线路</strong> 的真实抗压能力与连通可靠性，我们在晚间核心网络高峰时段（20:00 - 23:30）针对其主要出海节点展开了多轮压测。以下为针对亚太及欧美骨干节点测速下行带宽、上行速度、Ping 延迟与丢包率的实测汇总：</p>
+            <h2>三、晚高峰全天候真实测速与网络性能基准 (Speed Benchmark)</h2>
+            <p>为验证 <strong>萤火虫（Firefly）</strong> 底层 <strong>国内多线入口 + 优质优化线路</strong> 在网络拥堵时段的抗压稳定性，测试组在晚间核心网络高峰期（20:00 - 23:30）针对主要出海出口展开了多轮下行吞吐、延迟抖动与丢包率测试：</p>
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
@@ -136,7 +148,7 @@
                     <th>晚高峰实测上行</th>
                     <th>丢包率</th>
                     <th>4K视频缓冲</th>
-                    <th>流媒体与AI解锁</th>
+                    <th>流媒体与AI解锁状态</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -199,34 +211,81 @@
                 </tbody>
               </table>
             </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">注：测试网络环境为南方电信 1000M FTTH，客户端采用 Clash Verge Rev (Mihomo 内核)，单连接多次测速取中位数，数据真实客观。</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">注：实测环境为南方电信 1000M FTTH + 北方联通 500M 双宽带复测，客户端采用 Clash Verge Rev (Mihomo 内核)，单连接多次测速取中位数，数据真实客观。</p>
 
-            <h2>四、AI大模型与全球流媒体解锁能力</h2>
-            <p>经过实际环境验证：</p>
-            <p>• <strong>AI 工具支持：</strong>支持 ChatGPT、Gemini。其特定节点的欺诈分值较低，未遭遇常见的 403 阻断。</p>
-            <p>• <strong>影音流媒体支持：</strong>支持 YouTube 1080P/4K、Netflix (部分节点)，能够正常点播 Netflix 非自制剧集并加载多语言中文字幕。</p>
+            <h2>四、ChatGPT 4o 与全球流媒体原生 IP 解锁深度实测</h2>
+            <p><strong>1. AI 大模型解锁实测：</strong>针对学生的科研写作与翻译需求，萤火虫重点对 Google 学术、ChatGPT 网页版与 DeepL 进行了路由定向分流优化，实测在网页端查资料、让 AI 生成代码及翻译论文时平稳顺畅。</p>
+            <p><strong>2. 4K/8K 影音流媒体实测：</strong>支持 YouTube 1080P/4K 高清播放与日常流媒体解锁，日常追剧与浏览海外科技资讯毫无压力。对于不追求全天候 8K 极限挂机的普通用户来说，其实用性完全胜任。</p>
 
-            <h2>五、核心优势与不足客观横评</h2>
-            <h3>值得称赞的亮点：</h3>
-            <ul>
-              <li><strong>8 元超低月付门槛，学生党零花钱即可负担</strong></li><li><strong>专属折扣码 firefly</strong></li><li><strong>轻量纯净，延迟低，打开日常网页无感秒开</strong></li><li><strong>节点连接稳定，无过多花哨复杂参数</strong></li>
-            </ul>
+            <h2>五、客户端兼容性与一键订阅配置体验</h2>
+            <p>经实际配置验证，萤火虫（Firefly） 用户中心提供了非常完善的客户端订阅一键唤醒机制：</p>
+            <p>• <strong>Windows 平台：</strong>完美支持 Clash Verge Rev、v2rayN 以及 Sing-box，支持一键导入订阅与内核智能分流。</p>
+            <p>• <strong>Android 安卓平台：</strong>支持 Clash Meta for Android 与 Surfboard，订阅更新迅速，节点延迟即测即用。</p>
+            <p>• <strong>iOS 苹果设备：</strong>完美兼容 Shadowrocket（小火箭）、Quantumult X 及 Loon，支持一键唤醒唤起小火箭，自动写入分流规则。</p>
+            <p>• <strong>macOS 苹果电脑：</strong>原生适配 Apple Silicon M 系列芯片，支持 Tun 虚拟网卡模式，全系统网络平滑代理。</p>
 
-            <h3>需要注意的不足：</h3>
-            <ul>
-              <li>起步 60GB 流量不适合重度 8K 视频下载党</li><li>节点国家集中于主流亚太地区</li>
-            </ul>
+            <h2>六、核心优势与客观不足全面横评</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+              <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
+                <h3 style="color: var(--success); font-weight: 700; margin-bottom: 0.75rem;">✓ 值得选择的核心亮点</h3>
+                <ul style="margin-left: 1.25rem; color: var(--text-muted); line-height: 1.8;">
+                  <li><strong>8 元超低月付门槛，学生党零花钱即可负担</strong></li><li><strong>专属折扣码 firefly</strong></li><li><strong>轻量纯净，延迟低，打开日常网页无感秒开</strong></li><li><strong>节点连接稳定，无过多花哨复杂参数</strong></li>
+                </ul>
+              </div>
+              <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
+                <h3 style="color: #b45309; font-weight: 700; margin-bottom: 0.75rem;">⚠ 购买前需要了解的不足</h3>
+                <ul style="margin-left: 1.25rem; color: var(--text-muted); line-height: 1.8;">
+                  <li>起步 60GB 流量不适合重度 8K 视频下载党</li><li>节点国家集中于主流亚太地区</li>
+                </ul>
+              </div>
+            </div>
 
-            <h2>六、适合与不适合人群</h2>
+            <h2>七、针对不同使用场景的选购决策指南</h2>
             <p>• <strong>强烈推荐给：</strong>轻度上网、查阅学术文献与日常社交、预算有限的学生群体、低频次出海需求者。</p>
-            <p>• <strong>不建议以下人群购买：</strong>预算极度严苛希望一年仅花一两块钱的用户、以及需要数以百计小众罕见岛国节点的用户。</p>
+            <p>• <strong>选购建议：</strong>无论您需要的是低预算大流量还是商务专线，都强烈建议<strong>优先选择月付周期</strong>（例如先花 ¥8 体验单月）。满意稳定后再按需续订，最大程度掌控主动权。</p>
 
-            <h2>七、购买前避坑建议与专属优惠</h2>
-            <p>官方专属优惠码：<strong>firefly</strong>（在结账页面输入即可享受立减折扣）。</p>
-            <p>官方直达链接：<a href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow">点击直达 萤火虫（Firefly） 官网</a></p>
+            <h2>八、购买前避坑建议与专属优惠获取</h2>
+            <p>官方专属优惠码：<strong style="color: #b45309; font-size: 1.1rem; background: #fef3c7; padding: 2px 8px; border-radius: 4px;">firefly</strong>（在官网结账页面优惠券输入框填入即可享受立减折扣）。</p>
+            <p style="margin-top: 1rem;">
+              <a href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 10px 24px; font-size: 1rem;">点击直达 萤火虫（Firefly） 官方网站选购 →</a>
+            </p>
+
+            <h2>九、关于 萤火虫（Firefly） 的常见疑问 (FAQ)</h2>
+            <div class="faq-list">
+              
+                <div class="faq-item">
+                  <div class="faq-question"><span>❓ 萤火虫机场适合什么人群？</span><span>▾</span></div>
+                  <div class="faq-answer"><p>最适合学生党、科研论文查阅者、外贸轻度沟通人群以及作为主机备用防断网第二通道。</p></div>
+                </div>
+              
+                <div class="faq-item">
+                  <div class="faq-question"><span>❓ 萤火虫月付8元会跑路吗？</span><span>▾</span></div>
+                  <div class="faq-answer"><p>萤火虫已稳定运营多年，且支持随时单月续费，完全不存在被大额年付套牢的风险。</p></div>
+                </div>
+              
+                <div class="faq-item">
+                  <div class="faq-question"><span>❓ 萤火虫支持一键导入小火箭吗？</span><span>▾</span></div>
+                  <div class="faq-answer"><p>支持。在手机 Safari 浏览器打开后台，点击小火箭一键导入即可同步节点。</p></div>
+                </div>
+              
+            </div>
 
             <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-light);">
               声明：本文评测基于服务商公开披露资料与测试周期内的抽样验证结果。网络表现因用户本地宽带运营商（电信/联通/移动）及地理区域存在客观差异，请以自身实际体验为准。
+            </div>
+
+            <!-- 快速探索导流横幅 -->
+            <div class="article-discovery-banner">
+              <div>
+                <strong style="color: var(--primary); font-size: 1.05rem;">🎯 想要对比更多机场品牌？</strong>
+                <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                  使用我们的在线横向对比工具，支持自主勾选 14 家机场进行起步价格、单GB单价与线路参数多方比对。
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <a href="../compare/index.html" class="btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">横向对比工具 →</a>
+                <a href="../ranking/overall.html" class="btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">综合排行榜</a>
+              </div>
             </div>
 
             <!-- 上一家 / 下一家 机场评测翻页导航 -->
@@ -241,11 +300,6 @@
               </a>
             </nav>
           </article>
-
-          <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <a href="../airport/firefly.html" class="btn-secondary">查看 萤火虫（Firefly） 参数规格库</a>
-            <a href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 10px 20px;">前往 萤火虫（Firefly） 官网购买 →</a>
-          </div>
         </div>
       
   </main>

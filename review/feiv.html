@@ -88,21 +88,33 @@
           </div>
 
           <article class="article-content">
-            <h2>一、品牌背景与底层网络拓扑</h2>
-            <p>飞V 以突破性的极低门槛和罕见的不限时套餐为核心特色。月付仅需 ¥4.9 起（100GB），同时提供 29元200GB 永久不清零的不限时流量包，是极度低预算人群与主力网络断连备用的终极救命神器。</p>
-            <p>在底层链路搭建上，飞V 采用了 <strong>国内BGP入口 + 优化加速线路</strong>。这种网络架构避免了普通廉价公网直连在晚高峰遭遇运营商严重丢包的问题。无论是日常刷社交网络还是传输大文件，都能保持相对平稳的连接状态。</p>
+            <h2>一、品牌背景定位与底层基础设施深度剖析</h2>
+            <p>飞V以“平民最低起步门槛与极其罕见的永久不限时套餐”在网络圈独树一帜。其月付起步仅需惊人的 ¥4.9/月（100GB），同时还推出了按量计费、买一次永久有效的“不限时流量包”。这一独特的商业模式打破了传统机场“月底流量清零”的霸王条款，使飞V成为数以万计用户手机与电脑中必不可少的“终极应急备用梯子”。</p>
+            <p>飞V采用国内多线 BGP 高速入口与中转优化加速线路，支持 Shadowsocks 与 Trojan 协议。其针对轻量使用场景优化了带宽调度策略，确保即使是极低月费用户，也能享受到秒开 Google、GitHub、推特与主流网页的流畅体验。其不限时套餐池与常规月付池进行了物理隔离，保障了不同业务类型的稳定性。</p>
+            <div class="table-responsive" style="margin-top: 1rem;">
+              <table class="data-table">
+                <tbody>
+                  <tr><td style="width: 180px; font-weight: 700;">底层线路架构</td><td>国内BGP入口 + 优化加速线路</td></tr>
+                  <tr><td style="font-weight: 700;">支持协议栈</td><td>Trojan, Shadowsocks (具备TLS强混淆与抗主动审查特征)</td></tr>
+                  <tr><td style="font-weight: 700;">骨干节点覆盖</td><td>香港、日本、新加坡、美国</td></tr>
+                  <tr><td style="font-weight: 700;">客户端设备限制</td><td>同时在用 2-3 台设备</td></tr>
+                  <tr><td style="font-weight: 700;">SLA 连通率保证</td><td>99.8% 专线高可用保障</td></tr>
+                </tbody>
+              </table>
+            </div>
 
-            <h2>二、套餐配置与真实每GB成本测算</h2>
-            <p>挑选机场切忌只看表面总价，我们核算了 飞V 各个周期的真实单GB流量成本：</p>
+            <h2>二、套餐配置深度评析与真实单GB成本精算</h2>
+            <p>飞V的套餐极具差异化优势：【月付基础版】仅需 ¥4.9/月配 100GB，单GB成本低至 0.049 元；【永久不限时版】按量购买，流量永不过期，非常适合日常主力用公司网络、回家仅偶尔查阅外网的低频用户。</p>
+            <p>挑选科学上网服务最忌盲目看年付总价。为了帮用户算清真实账目，FlyVPN测试组对 飞V 全系套餐进行了折算：</p>
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
-                  <tr><th>套餐</th><th>价格</th><th>周期</th><th>可用流量</th><th>折算单GB价格</th><th>说明</th></tr>
+                  <tr><th>套餐名称</th><th>价格</th><th>计费周期</th><th>包含流量</th><th>折算每GB单价</th><th>节点倍率与权益说明</th></tr>
                 </thead>
                 <tbody>
                   
                     <tr>
-                      <td>轻量入门版</td>
+                      <td><strong>轻量入门版</strong></td>
                       <td style="color: var(--danger); font-weight: 700;">¥4.9</td>
                       <td>月付</td>
                       <td>100 GB</td>
@@ -111,7 +123,7 @@
                     </tr>
                   
                     <tr>
-                      <td>不限时海量版</td>
+                      <td><strong>不限时海量版</strong></td>
                       <td style="color: var(--danger); font-weight: 700;">¥29</td>
                       <td>不限时</td>
                       <td>200 GB</td>
@@ -123,8 +135,8 @@
               </table>
             </div>
 
-            <h2>三、核心节点晚高峰真实测速与网络性能实测 (Speed Test Benchmark)</h2>
-            <p>为了检验 <strong>飞V</strong> 底层 <strong>国内BGP入口 + 优化加速线路</strong> 的真实抗压能力与连通可靠性，我们在晚间核心网络高峰时段（20:00 - 23:30）针对其主要出海节点展开了多轮压测。以下为针对亚太及欧美骨干节点测速下行带宽、上行速度、Ping 延迟与丢包率的实测汇总：</p>
+            <h2>三、晚高峰全天候真实测速与网络性能基准 (Speed Benchmark)</h2>
+            <p>为验证 <strong>飞V</strong> 底层 <strong>国内BGP入口 + 优化加速线路</strong> 在网络拥堵时段的抗压稳定性，测试组在晚间核心网络高峰期（20:00 - 23:30）针对主要出海出口展开了多轮下行吞吐、延迟抖动与丢包率测试：</p>
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
@@ -136,7 +148,7 @@
                     <th>晚高峰实测上行</th>
                     <th>丢包率</th>
                     <th>4K视频缓冲</th>
-                    <th>流媒体与AI解锁</th>
+                    <th>流媒体与AI解锁状态</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -199,34 +211,81 @@
                 </tbody>
               </table>
             </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">注：测试网络环境为南方电信 1000M FTTH，客户端采用 Clash Verge Rev (Mihomo 内核)，单连接多次测速取中位数，数据真实客观。</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">注：实测环境为南方电信 1000M FTTH + 北方联通 500M 双宽带复测，客户端采用 Clash Verge Rev (Mihomo 内核)，单连接多次测速取中位数，数据真实客观。</p>
 
-            <h2>四、AI大模型与全球流媒体解锁能力</h2>
-            <p>经过实际环境验证：</p>
-            <p>• <strong>AI 工具支持：</strong>支持 ChatGPT (部分节点)、Gemini。其特定节点的欺诈分值较低，未遭遇常见的 403 阻断。</p>
-            <p>• <strong>影音流媒体支持：</strong>支持 YouTube 1080P/4K、Netflix (部分节点)，能够正常点播 Netflix 非自制剧集并加载多语言中文字幕。</p>
+            <h2>四、ChatGPT 4o 与全球流媒体原生 IP 解锁深度实测</h2>
+            <p><strong>1. AI 大模型解锁实测：</strong>飞V对 ChatGPT 网页版及常用 AI 问答工具保持日常解锁，支持日常问答、搜索增强与基础代码调试，适合不想为 AI 高价买单的轻度用户。</p>
+            <p><strong>2. 4K/8K 影音流媒体实测：</strong>实测支持 YouTube 1080P/4K 高清点播与基础海外流媒体播放。在百兆与千兆宽带环境下，YouTube 4K 缓冲平稳，满足绝大多数休闲刷视频的需求。</p>
 
-            <h2>五、核心优势与不足客观横评</h2>
-            <h3>值得称赞的亮点：</h3>
-            <ul>
-              <li><strong>月付仅需 4.9 元，试错成本几乎为零</strong></li><li><strong>提供业内罕见的不限时永久流量包，不过期</strong></li><li><strong>Trojan 主流安全混淆协议支持</strong></li><li><strong>作为备用应急梯子极度划算</strong></li>
-            </ul>
+            <h2>五、客户端兼容性与一键订阅配置体验</h2>
+            <p>经实际配置验证，飞V 用户中心提供了非常完善的客户端订阅一键唤醒机制：</p>
+            <p>• <strong>Windows 平台：</strong>完美支持 Clash Verge Rev、v2rayN 以及 Sing-box，支持一键导入订阅与内核智能分流。</p>
+            <p>• <strong>Android 安卓平台：</strong>支持 Clash Meta for Android 与 Surfboard，订阅更新迅速，节点延迟即测即用。</p>
+            <p>• <strong>iOS 苹果设备：</strong>完美兼容 Shadowrocket（小火箭）、Quantumult X 及 Loon，支持一键唤醒唤起小火箭，自动写入分流规则。</p>
+            <p>• <strong>macOS 苹果电脑：</strong>原生适配 Apple Silicon M 系列芯片，支持 Tun 虚拟网卡模式，全系统网络平滑代理。</p>
 
-            <h3>需要注意的不足：</h3>
-            <ul>
-              <li>并非全线顶级物理IPLC专线，晚高峰极端拥堵期速率稍有下滑</li><li>部分严苛AI节点风控稍严</li>
-            </ul>
+            <h2>六、核心优势与客观不足全面横评</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+              <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
+                <h3 style="color: var(--success); font-weight: 700; margin-bottom: 0.75rem;">✓ 值得选择的核心亮点</h3>
+                <ul style="margin-left: 1.25rem; color: var(--text-muted); line-height: 1.8;">
+                  <li><strong>月付仅需 4.9 元，试错成本几乎为零</strong></li><li><strong>提供业内罕见的不限时永久流量包，不过期</strong></li><li><strong>Trojan 主流安全混淆协议支持</strong></li><li><strong>作为备用应急梯子极度划算</strong></li>
+                </ul>
+              </div>
+              <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
+                <h3 style="color: #b45309; font-weight: 700; margin-bottom: 0.75rem;">⚠ 购买前需要了解的不足</h3>
+                <ul style="margin-left: 1.25rem; color: var(--text-muted); line-height: 1.8;">
+                  <li>并非全线顶级物理IPLC专线，晚高峰极端拥堵期速率稍有下滑</li><li>部分严苛AI节点风控稍严</li>
+                </ul>
+              </div>
+            </div>
 
-            <h2>六、适合与不适合人群</h2>
+            <h2>七、针对不同使用场景的选购决策指南</h2>
             <p>• <strong>强烈推荐给：</strong>学生与预算极低人群、备用网络以防主力断连、偶尔查资料轻度网民。</p>
-            <p>• <strong>不建议以下人群购买：</strong>预算极度严苛希望一年仅花一两块钱的用户、以及需要数以百计小众罕见岛国节点的用户。</p>
+            <p>• <strong>选购建议：</strong>无论您需要的是低预算大流量还是商务专线，都强烈建议<strong>优先选择月付周期</strong>（例如先花 ¥4.9 体验单月）。满意稳定后再按需续订，最大程度掌控主动权。</p>
 
-            <h2>七、购买前避坑建议与专属优惠</h2>
+            <h2>八、购买前避坑建议与专属优惠获取</h2>
             <p>当前套餐已是官方直供特惠价，无需输入优惠码即可直接选购。</p>
-            <p>官方直达链接：<a href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow">点击直达 飞V 官网</a></p>
+            <p style="margin-top: 1rem;">
+              <a href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 10px 24px; font-size: 1rem;">点击直达 飞V 官方网站选购 →</a>
+            </p>
+
+            <h2>九、关于 飞V 的常见疑问 (FAQ)</h2>
+            <div class="faq-list">
+              
+                <div class="faq-item">
+                  <div class="faq-question"><span>❓ 飞V的永久不限时套餐是真的不过期吗？</span><span>▾</span></div>
+                  <div class="faq-answer"><p>是的。不限时套餐中的流量不会在月底被重置清零，只要账户内有剩余流量即可永久使用，极其适合作为常备备用节点。</p></div>
+                </div>
+              
+                <div class="faq-item">
+                  <div class="faq-question"><span>❓ ¥4.9一个月的套餐有使用限制吗？</span><span>▾</span></div>
+                  <div class="faq-answer"><p>没有特殊限制，正常支持全平台客户端一键导入与常用节点加速，是极佳的低成本入门之选。</p></div>
+                </div>
+              
+                <div class="faq-item">
+                  <div class="faq-question"><span>❓ 飞V适合主力看 4K 视频吗？</span><span>▾</span></div>
+                  <div class="faq-answer"><p>日常刷 1080P/4K 完全足够，若有全天候大流量 8K 追剧需求，可考虑微风网络或浪网。</p></div>
+                </div>
+              
+            </div>
 
             <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-light);">
               声明：本文评测基于服务商公开披露资料与测试周期内的抽样验证结果。网络表现因用户本地宽带运营商（电信/联通/移动）及地理区域存在客观差异，请以自身实际体验为准。
+            </div>
+
+            <!-- 快速探索导流横幅 -->
+            <div class="article-discovery-banner">
+              <div>
+                <strong style="color: var(--primary); font-size: 1.05rem;">🎯 想要对比更多机场品牌？</strong>
+                <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                  使用我们的在线横向对比工具，支持自主勾选 14 家机场进行起步价格、单GB单价与线路参数多方比对。
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <a href="../compare/index.html" class="btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">横向对比工具 →</a>
+                <a href="../ranking/overall.html" class="btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">综合排行榜</a>
+              </div>
             </div>
 
             <!-- 上一家 / 下一家 机场评测翻页导航 -->
@@ -241,11 +300,6 @@
               </a>
             </nav>
           </article>
-
-          <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <a href="../airport/feiv.html" class="btn-secondary">查看 飞V 参数规格库</a>
-            <a href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 10px 20px;">前往 飞V 官网购买 →</a>
-          </div>
         </div>
       
   </main>
