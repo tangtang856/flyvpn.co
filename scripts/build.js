@@ -1534,6 +1534,18 @@ function generateAirportsAndReviews() {
       const description = `【深度实测】${a.name}如何、好用吗？FlyVPN评测组针对${a.name}展开全方位客观横评：盘点${a.plans[0]?.name || '主力套餐'}等最新套餐价格（¥${a.startingPrice}起/月）、${a.plans[0]?.traffic || '大额'}流量配额与每GB折算成本。真实测试${a.name}${a.lineType}在晚高峰期间的丢包率、香港/日本/新加坡/美国核心节点测速带宽、4K流媒体与ChatGPT/Claude解锁表现，附抗封锁避坑指南${a.coupon ? `与专属优惠码【${a.coupon}】` : ''}。`;
       const keywords = `${a.name}, ${a.name}如何, ${a.name}怎么样, ${a.name}好用吗, ${a.name}套餐价格, ${a.name}流量, ${a.name}节点测速, ${a.name}优惠码, ${a.name}官网, 机场推荐, 梯子推荐, 翻墙机场, 科学上网节点, 晚高峰测速`;
 
+      const currentIndex = airports.findIndex(air => air.id === a.id);
+      const currentRank = currentIndex + 1;
+      const nextIndex = (currentIndex + 1) % airports.length;
+      const nextAirport = airports[nextIndex];
+      const nextRank = nextIndex + 1;
+      const nextReviewUrl = rel(currentFile, `review/${nextAirport.slug}.html`);
+
+      const prevIndex = (currentIndex - 1 + airports.length) % airports.length;
+      const prevAirport = airports[prevIndex];
+      const prevRank = prevIndex + 1;
+      const prevReviewUrl = rel(currentFile, `review/${prevAirport.slug}.html`);
+
       const contentHtml = `
         <div class="article-container" style="padding-top: 2rem;">
           <nav class="breadcrumbs">
@@ -1558,14 +1570,16 @@ function generateAirportsAndReviews() {
             </div>
           </header>
 
-          <div class="quick-answer-card">
-            <div class="quick-answer-header">🎯 一句话测试结论</div>
-            <div class="quick-answer-body">
-              <p><strong>${a.name}</strong> 属于 <strong>${a.tagline}</strong>。适合 <strong>${a.suitableFor.join('、')}</strong>。起步月付为 ¥${a.startingPrice}，支持 ${a.protocols.join('/')} 协议。其最大优势在于“${a.advantages[0]}”，但购买前需注意“${a.disadvantages[0]}”。</p>
-            </div>
-          </div>
+          <div class="brand-page-layout">
+            <div class="brand-main-column">
+              <div class="quick-answer-card">
+                <div class="quick-answer-header">🎯 一句话测试结论</div>
+                <div class="quick-answer-body">
+                  <p><strong>${a.name}</strong> 属于 <strong>${a.tagline}</strong>。适合 <strong>${a.suitableFor.join('、')}</strong>。起步月付为 ¥${a.startingPrice}，支持 ${a.protocols.join('/')} 协议。其最大优势在于“${a.advantages[0]}”，但购买前需注意“${a.disadvantages[0]}”。</p>
+                </div>
+              </div>
 
-          <article class="article-content">
+              <article class="article-content">
             <h2>一、品牌背景定位与底层基础设施深度剖析</h2>
             <p>${a.originStory}</p>
             <p>${a.archAnalysis}</p>
@@ -1694,18 +1708,75 @@ function generateAirportsAndReviews() {
 
             <!-- 上一家 / 下一家 机场评测翻页导航 -->
             <nav class="post-pagination">
-              <a href="${rel(currentFile, `review/${airports[(airports.findIndex(air => air.id === a.id) - 1 + airports.length) % airports.length].slug}.html`)}" class="pagination-card prev">
+              <a href="${prevReviewUrl}" class="pagination-card prev">
                 <span class="pagination-label">← 上一家机场评测</span>
-                <span class="pagination-title">${airports[(airports.findIndex(air => air.id === a.id) - 1 + airports.length) % airports.length].name}</span>
+                <span class="pagination-title">${prevAirport.name}</span>
               </a>
-              <a href="${rel(currentFile, `review/${airports[(airports.findIndex(air => air.id === a.id) + 1) % airports.length].slug}.html`)}" class="pagination-card next">
+              <a href="${nextReviewUrl}" class="pagination-card next">
                 <span class="pagination-label">下一家机场评测 →</span>
-                <span class="pagination-title">${airports[(airports.findIndex(air => air.id === a.id) + 1) % airports.length].name}</span>
+                <span class="pagination-title">${nextAirport.name}</span>
               </a>
             </nav>
           </article>
         </div>
-      `;
+
+        <!-- 右侧悬浮侧边栏：方便用户一键跳转下一家机场 & 14强天梯速切 -->
+        <aside class="brand-sidebar-column">
+          <div class="next-brand-widget">
+            <div class="widget-header">
+              <span class="widget-badge">👉 快捷切阅 · 下一家</span>
+              <span class="widget-rank">TOP ${nextRank}</span>
+            </div>
+            <div class="widget-brand-name">${nextAirport.name}</div>
+            <div class="widget-tagline">${nextAirport.tagline}</div>
+            <div class="widget-specs">
+              <div class="widget-spec-item">
+                <span class="spec-k">起步资费</span>
+                <span class="spec-v price">¥${nextAirport.startingPrice} 起/月</span>
+              </div>
+              <div class="widget-spec-item">
+                <span class="spec-k">综合评分</span>
+                <span class="spec-v rating">★ ${nextAirport.rating} / 10</span>
+              </div>
+              <div class="widget-spec-item">
+                <span class="spec-k">线路架构</span>
+                <span class="spec-v">${nextAirport.lineType.length > 15 ? nextAirport.lineType.slice(0, 15) + '...' : nextAirport.lineType}</span>
+              </div>
+            </div>
+            <a href="${nextReviewUrl}" class="widget-jump-btn">
+              <span>进入 ${nextAirport.name} 评测</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <div class="widget-prev-link">
+              <a href="${prevReviewUrl}">← 上一家：${prevAirport.name} (TOP ${prevRank})</a>
+            </div>
+          </div>
+
+          <div class="ladder-quick-nav">
+            <div class="ladder-header">
+              <span class="ladder-title">📋 14强机场评测快速跳转</span>
+              <span class="ladder-count">${currentRank}/14</span>
+            </div>
+            <div class="ladder-list">
+              ${airports.map((item, idx) => {
+                const isCurrent = item.id === a.id;
+                const itemRank = idx + 1;
+                const itemUrl = rel(currentFile, `review/${item.slug}.html`);
+                return `
+                  <a href="${itemUrl}" class="ladder-item ${isCurrent ? 'active' : ''}">
+                    <span class="ladder-rank ${itemRank <= 3 ? 'top' : ''}">${itemRank}</span>
+                    <span class="ladder-name">${item.name}</span>
+                    <span class="ladder-price">¥${item.startingPrice}/月</span>
+                    ${isCurrent ? '<span class="ladder-current-tag">当前</span>' : ''}
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
 
       writePage(`review/${a.slug}.html`, renderLayout({
         currentFile,

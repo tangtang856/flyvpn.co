@@ -88,7 +88,7 @@ img {
 }
 
 .article-container {
-  max-width: 1160px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -1934,5 +1934,309 @@ img {
     box-shadow: none;
     border: 1px solid #e2e8f0;
     margin-top: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   Brand Review Sticky Sidebar & Next Airport Switcher
+   ========================================================================== */
+.brand-page-layout {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+  margin-top: 1.5rem;
+}
+
+.brand-main-column {
+  flex: 1;
+  min-width: 0;
+}
+
+.brand-sidebar-column {
+  width: 320px;
+  flex-shrink: 0;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 88px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* 下一家机场核心跳转卡片 */
+.next-brand-widget {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(59, 130, 246, 0.25);
+  border-top: 4px solid var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.widget-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #eff6ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #bfdbfe;
+}
+
+.widget-rank {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #fde68a;
+}
+
+.widget-brand-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+  margin-bottom: 0.35rem;
+}
+
+.widget-tagline {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.widget-specs {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.widget-spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.widget-spec-item .spec-k {
+  color: #64748b;
+}
+
+.widget-spec-item .spec-v {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.widget-spec-item .spec-v.price {
+  color: #e11d48;
+  font-weight: 700;
+}
+
+.widget-spec-item .spec-v.rating {
+  color: #d97706;
+  font-weight: 700;
+}
+
+.widget-jump-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  transition: all 0.2s ease;
+}
+
+.widget-jump-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+}
+
+.widget-jump-btn .btn-arrow {
+  font-size: 1.15rem;
+  transition: transform 0.2s ease;
+}
+
+.widget-jump-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.widget-prev-link {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.widget-prev-link a {
+  font-size: 0.8rem;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  display: inline-block;
+}
+
+.widget-prev-link a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* 14强机场天梯速览与快切列表 */
+.ladder-quick-nav {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(226, 232, 240, 0.8);
+}
+
+.ladder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 0.65rem;
+}
+
+.ladder-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ladder-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.ladder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ladder-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ladder-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.ladder-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  color: #334155;
+  transition: all 0.15s ease;
+}
+
+.ladder-item:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.ladder-item.active {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  border: 1px solid #bfdbfe;
+}
+
+.ladder-rank {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #64748b;
+  background: #e2e8f0;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.ladder-rank.top {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.ladder-item.active .ladder-rank {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.ladder-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ladder-price {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.ladder-current-tag {
+  font-size: 0.68rem;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1080px) {
+  .brand-page-layout {
+    flex-direction: column;
+  }
+  .brand-sidebar-column {
+    width: 100%;
+    position: static;
+    top: 0;
   }
 }
