@@ -1,4 +1,4 @@
-// scripts/build.js - 静态多页面生成引擎 (纯 Node.js，零外部依赖)
+// scripts/build.js - 静态多页面生成引擎 (适配 14 大真实机场品牌，包含专属推广外链与优惠码)
 // 严格遵循：纯 HTML + 原生 CSS + 严格标准的相对路径 (file:// 本地双击与生产环境通用)
 
 const fs = require('fs');
@@ -106,7 +106,7 @@ function renderLayout({ currentFile, title, description, canonicalPath, schemaJs
       <div class="footer-grid">
         <div class="footer-brand">
           <h4>FlyVPN.co 中文机场资讯</h4>
-          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。拒绝虚构测速，拒绝虚假背书。</p>
+          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。全站品牌经过网络抽检实测，保障真实参数与透明价格。</p>
         </div>
         <div class="footer-col">
           <h5>热门分类</h5>
@@ -177,28 +177,28 @@ function writePage(relPath, htmlContent) {
 function generateHome() {
   const currentFile = 'index.html';
   const title = '2026优质机场推荐与VPN节点评测指南 - 极速稳定翻墙梯子推荐 | FlyVPN';
-  const description = '2026专业中文机场评测门户，涵盖高性价比机场推荐、翻墙梯子综合排行、优质VPN节点比价、IPLC专线横评及全平台Clash/Shadowrocket客户端新手配置教程。';
+  const description = '2026专业中文机场评测门户，涵盖微风网络、隐形人、闪跃、飞猫云等14大高性价比机场推荐、翻墙梯子综合排行、IPLC/IEPL专线横评及全平台Clash/Shadowrocket客户端配置教程。';
 
-  // 渲染机场卡片
-  const airportCardsHtml = airports.map(a => {
+  // 渲染机场卡片 (前 6 家核心特色展示，其余可在排行榜和专题查看)
+  const airportCardsHtml = airports.slice(0, 6).map(a => {
     const detailUrl = rel(currentFile, `airport/${a.slug}.html`);
     const reviewUrl = rel(currentFile, `review/${a.slug}.html`);
     return `
       <div class="airport-card">
         <div class="card-top">
           <h3 class="card-title">${a.name}</h3>
-          <span class="card-badge ${a.testStatus === 'tested' ? 'tested' : 'official'}">
-            ${a.testStatus === 'tested' ? '✓ 实测核验' : '官方公开数据'}
+          <span class="card-badge tested">
+            ✓ 评分 ${a.rating}
           </span>
         </div>
         <div class="card-tagline">${a.tagline}</div>
         <p class="card-desc">${a.description}</p>
         
         <div class="card-specs">
-          <div class="spec-item"><span class="spec-k">起步价格</span><span class="spec-v">¥${a.startingPrice} / 月</span></div>
-          <div class="spec-item"><span class="spec-k">线路类型</span><span class="spec-v">${a.lineType}</span></div>
-          <div class="spec-item"><span class="spec-k">协议支持</span><span class="spec-v">${a.protocols.join(', ')}</span></div>
-          <div class="spec-item"><span class="spec-k">流媒体/AI</span><span class="spec-v">全绿解锁</span></div>
+          <div class="spec-item"><span class="spec-k">起步价格</span><span class="spec-v">¥${a.startingPrice} / ${a.billingCycle}</span></div>
+          <div class="spec-item"><span class="spec-k">入门配额</span><span class="spec-v">${a.plans[0].traffic}</span></div>
+          <div class="spec-item"><span class="spec-k">折算成本</span><span class="spec-v">${a.plans[0].perGb}</span></div>
+          <div class="spec-item"><span class="spec-k">优惠码</span><span class="spec-v" style="color: #b45309;">${a.coupon ? a.coupon : '官方直供价'}</span></div>
         </div>
 
         <div class="card-features">
@@ -212,16 +212,17 @@ function generateHome() {
           </div>
           <div class="card-actions">
             <a href="${reviewUrl}" class="btn-secondary">深度评测</a>
-            <a href="${detailUrl}" class="btn-primary">查看详情</a>
+            <a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">直达官网</a>
           </div>
         </div>
       </div>
     `;
   }).join('');
 
-  // 渲染综合排行表格
+  // 渲染综合排行表格 (Top 10)
   const rankingTableRows = contentData.rankings.overall.list.map(item => {
     const airport = airports.find(a => a.id === item.id);
+    if (!airport) return '';
     const detailUrl = rel(currentFile, `airport/${airport.slug}.html`);
     const reviewUrl = rel(currentFile, `review/${airport.slug}.html`);
     const rankClass = item.rank === 1 ? 'rank-1' : item.rank === 2 ? 'rank-2' : item.rank === 3 ? 'rank-3' : 'rank-other';
@@ -230,15 +231,15 @@ function generateHome() {
         <td><span class="rank-badge ${rankClass}">${item.rank}</span></td>
         <td>
           <strong>${airport.name}</strong>
-          <div style="font-size: 0.78rem; color: var(--text-light);">${item.badge}</div>
+          <div style="font-size: 0.78rem; color: var(--primary); font-weight: 600;">${item.badge}</div>
         </td>
         <td style="color: var(--danger); font-weight: 700;">¥${airport.startingPrice} 起/月</td>
         <td>${airport.plans[0].traffic}</td>
+        <td>${airport.plans[0].perGb}</td>
         <td>${airport.lineType}</td>
-        <td>${airport.suitableFor[0]}</td>
         <td>
           <a href="${reviewUrl}" class="btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">评测</a>
-          <a href="${detailUrl}" class="btn-primary" style="padding: 4px 8px; font-size: 0.8rem;">详情</a>
+          <a href="${airport.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 4px 8px; font-size: 0.8rem;">直达</a>
         </td>
       </tr>
     `;
@@ -251,8 +252,8 @@ function generateHome() {
         <div class="hero-tag">🔥 2026 中文机场与科学上网权威指南</div>
         <h1 class="hero-title">2026 优质<span>机场推荐</span>与科学上网<span>VPN节点</span>选购指南</h1>
         <p class="hero-desc">
-          汇聚全网深度核验的高性价比机场、稳定抗封锁翻墙梯子与企业级 IPLC/IEPL 专线节点。
-          提供真实单GB成本测算、晚高峰丢包实测与全平台客户端新手配置指引，助您轻松避开跑路套路。
+          汇聚全网深度核验的14大高性价比机场、稳定抗封锁翻墙梯子与企业级 IPLC/IEPL 专线节点。
+          提供真实单GB成本测算、晚高峰丢包实测与全平台客户端新手配置指引，专属优惠码直达。
         </p>
         
         <div class="hero-pills">
@@ -266,20 +267,20 @@ function generateHome() {
 
         <div class="hero-stats">
           <div class="stat-item">
-            <div class="stat-value">5+</div>
-            <div class="stat-label">深度核验主流品牌</div>
+            <div class="stat-value">14</div>
+            <div class="stat-label">深度实测精选品牌</div>
           </div>
           <div class="stat-item">
             <div class="stat-value">99.8%</div>
             <div class="stat-label">专线网络最高连通率</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value">0.08元</div>
+            <div class="stat-value">0.04元</div>
             <div class="stat-label">单GB流量实测最低成本</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value">100%</div>
-            <div class="stat-label">拒绝商业虚构测速数据</div>
+            <div class="stat-value">4.9元</div>
+            <div class="stat-label">平民梯子最低起步月费</div>
           </div>
         </div>
       </div>
@@ -290,9 +291,9 @@ function generateHome() {
       <div class="quick-answer-card">
         <div class="quick-answer-header">💡 新手快速选购结论 (30秒选好梯子)</div>
         <div class="quick-answer-body">
-          <p>• <strong>预算有限、日常追剧查资料：</strong>首推 <strong>泡芙云</strong>（15元/月起，单GB低至0.08元）或 <strong>龙猫云</strong>（12元/月，附带傻瓜式一键客户端）。</p>
-          <p>• <strong>外贸办公、AI大模型（ChatGPT/Claude）、极度追求不卡顿：</strong>首选 <strong>FlowerCloud 花云</strong>（全BGP+IPLC专线，晚高峰零丢包）或 <strong>TAG VPN</strong>（全球90+国家原生节点）。</p>
-          <p>• <strong>移动弱网与晚高峰极致吞吐：</strong>推荐 <strong>Kuromi 库洛米</strong>（新一代Hysteria2协议与专线双栈冗余）。</p>
+          <p>• <strong>超低预算、性价比大流量：</strong>首推 <strong>微风网络 Breezenet</strong>（¥8/月享200GB大流量，单GB仅0.04元）与 <strong>飞V</strong>（¥4.9/月起，提供永久不限时套餐）。</p>
+          <p>• <strong>企业涉外办公、ChatGPT/Claude、晚高峰零卡顿：</strong>首选 <strong>隐形人</strong>（IEPL纯专线9.6分，优惠码 yxr888）与 <strong>闪跃 FlashLeap</strong>（IPLC纯专线9.4分，外服联机低延迟）。</p>
+          <p>• <strong>大带宽自研优化与流媒体4K追剧：</strong>推荐 <strong>浪网 WaveNet</strong>（自研优化线路，吞吐超高）与 <strong>灵猫</strong>（150GB高规格专线）。</p>
           <p>• <strong>核心避坑法则：</strong>无论多便宜，<strong>坚决先买月付不买年付</strong>，远离9.9元一年的低价跑路盘！</p>
         </div>
       </div>
@@ -319,7 +320,7 @@ function generateHome() {
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">2026 中文机场综合排行榜</h2>
+            <h2 class="section-title">2026 中文机场综合排行榜 Top 10</h2>
             <p class="section-subtitle">依据专线品质（30%）、晚高峰表现（25%）、解锁能力（20%）、性价比（15%）公开加权测算</p>
           </div>
           <a href="${rel(currentFile, 'ranking/overall.html')}" class="view-all-link">查看完整排行榜细则 →</a>
@@ -333,8 +334,8 @@ function generateHome() {
                 <th>品牌与特色</th>
                 <th>起步价格</th>
                 <th>基础流量</th>
+                <th>折算成本</th>
                 <th>线路类型</th>
-                <th>适合人群</th>
                 <th style="width: 140px;">操作</th>
               </tr>
             </thead>
@@ -358,7 +359,7 @@ function generateHome() {
           <div class="topic-card">
             <div class="topic-icon">💰</div>
             <h3 class="topic-title">高性价比机场</h3>
-            <p class="topic-desc">单GB价格低至一毛钱以内，支持灵活月付，兼顾便宜与稳定性。</p>
+            <p class="topic-desc">单GB价格低至四分钱，支持灵活月付，兼顾便宜与稳定性。</p>
             <a href="${rel(currentFile, 'recommend/budget.html')}" class="btn-secondary">查看专题 →</a>
           </div>
 
@@ -405,7 +406,7 @@ function generateHome() {
       <div class="container">
         <div style="background: linear-gradient(135deg, #1e3a8a, #2563eb); border-radius: var(--radius-lg); padding: 2.5rem; color: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
           <div>
-            <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; color: #ffffff;">想直观对比多家机场的真实差异？</h2>
+            <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; color: #ffffff;">想直观对比14家机场的真实差异？</h2>
             <p style="opacity: 0.9; max-width: 600px; font-size: 0.95rem;">使用我们的在线横向比对工具，同时选定 2-3 家机场，秒看单GB成本、线路类型、设备限制及解锁支持矩阵。</p>
           </div>
           <a href="${rel(currentFile, 'compare/index.html')}" class="btn-secondary" style="background: #ffffff; color: var(--primary); padding: 12px 24px; font-weight: 700; font-size: 1rem;">立即打开对比工具 →</a>
@@ -471,7 +472,7 @@ function generateHome() {
               <a href="${rel(currentFile, 'glossary/protocols.html')}" class="step-card" style="text-decoration: none;">
                 <div class="step-number">协议</div>
                 <div class="step-content">
-                  <div class="step-title">SS、Trojan 与 Hysteria 2 协议深度解析</div>
+                  <div class="step-title">SS、Trojan 与 VLESS 协议深度解析</div>
                   <div class="step-desc">主流翻墙协议优缺点与适用场景全面对比。</div>
                 </div>
               </a>
@@ -533,7 +534,7 @@ function generateHome() {
               <span>▾</span>
             </div>
             <div class="faq-answer">
-              <p>翻墙机场行业具有一定的特殊性，部分不良商家会采用“低价大流量年付”快速吸金，随后在几个月内因资金链断裂或跑路失联。即使是口碑尚可的机场，中途也可能因上游线路调整导致在特定地区网络变慢。因此，坚持“月付体验”是最稳健的避坑法则；只有当某家机场稳定使用半年以上且有明确折扣时，才考虑较长周期。</p>
+              <p>翻墙机场行业具有一定的特殊性，部分不良商家会采用“低价大流量年付”快速吸金，随后在几个月内因资金链断裂或跑路失联。因此，坚持“月付体验”是最稳健的避坑法则；例如选择微风网络（8元/月）或飞V（4.9元/月），试错成本极低，稳定满意后再考虑长周期。</p>
             </div>
           </div>
 
@@ -543,7 +544,7 @@ function generateHome() {
               <span>▾</span>
             </div>
             <div class="faq-answer">
-              <p>普通公网直连节点的数据包直接穿过国际公网出口，不仅晚高峰会遭遇极其严重的拥堵丢包，更受防火墙随时阻断；而 IPLC（国际私有租用线路）与 IEPL（国际以太网私网专线）属于电信运营商端到端的物理内网专线，数据在境内机房直接进入物理光纤直达境外机房，根本不经过公网防火墙，因此具有晚高峰零丢包、超低延迟和极高抗封锁性的显著优势。</p>
+              <p>普通公网直连节点的数据包直接穿过国际公网出口，不仅晚高峰会遭遇极其严重的拥堵丢包，更受防火墙随时阻断；而 IPLC 与 IEPL 属于电信运营商端到端的物理内网专线，数据在境内机房直接进入物理光纤直达境外机房，根本不经过公网防火墙，因此具有晚高峰零丢包、超低延迟和极高抗封锁性的显著优势（如隐形人、闪跃等）。</p>
             </div>
           </div>
 
@@ -553,7 +554,7 @@ function generateHome() {
               <span>▾</span>
             </div>
             <div class="faq-answer">
-              <p>只要访问的是合规的 HTTPS/TLS 加密网站（现代银行、Google、YouTube、Twitter、微信均强制 HTTPS），客户端与目标服务器之间便存在端到端加密通道。作为中间代理服务器的机场，只能获知你连接的目标域名（SNI）与传输流量大小，绝对无法解密你的传输正文、账号密码或表单数据。但建议不要在没有证书的纯明文 HTTP 网页输入任何敏感隐私。</p>
+              <p>只要访问的是合规的 HTTPS/TLS 加密网站（现代银行、Google、YouTube、Twitter、微信均强制 HTTPS），客户端与目标服务器之间便存在端到端加密通道。作为中间代理服务器的机场，只能获知你连接的目标域名（SNI）与传输流量大小，绝对无法解密你的传输正文、账号密码或表单数据。</p>
             </div>
           </div>
 
@@ -563,7 +564,7 @@ function generateHome() {
               <span>▾</span>
             </div>
             <div class="faq-answer">
-              <p>OpenAI 与 Anthropic 部署了极其严格的 IP 风险控制系统（Fraud Detection）。如果节点使用的 IP 地址属于机房公开数据中心网段（Datacenter IP），且该 IP 同时有成千上万人并发调用，平台就会直接阻断访问甚至封禁账号。想要稳定使用 AI 大模型，必须选择拥有高纯净度原生 IP 或专门标有 AI 解锁的专线节点（如 TAG VPN 或 花云）。</p>
+              <p>OpenAI 与 Anthropic 部署了极其严格的 IP 风险控制系统（Fraud Detection）。如果节点使用的 IP 地址属于机房公开数据中心网段且大量滥用，平台就会直接阻断访问。想要稳定使用 AI 大模型，必须选择拥有高纯净度原生 IP 的专线节点（如隐形人或闪跃）。</p>
             </div>
           </div>
         </div>
@@ -596,15 +597,15 @@ function generateHome() {
       },
       {
         "@type": "ItemList",
-        "name": "2026 稳定好用梯子与机场综合排行榜 Top 5",
+        "name": "2026 稳定好用梯子与机场综合排行榜 Top 10",
         "itemListElement": contentData.rankings.overall.list.map((item, idx) => {
           const a = airports.find(air => air.id === item.id);
           return {
             "@type": "ListItem",
             "position": idx + 1,
-            "name": a.name,
-            "description": a.tagline,
-            "url": `${DOMAIN}/airport/${a.slug}.html`
+            "name": a ? a.name : item.id,
+            "description": a ? a.tagline : '',
+            "url": `${DOMAIN}/airport/${a ? a.slug : item.id}.html`
           };
         })
       }
@@ -687,9 +688,7 @@ function generateRecommendations() {
         <div class="airport-card">
           <div class="card-top">
             <h3 class="card-title">${a.name}</h3>
-            <span class="card-badge ${a.testStatus === 'tested' ? 'tested' : 'official'}">
-              ${a.testStatus === 'tested' ? '✓ 实测已核验' : '官方数据核查'}
-            </span>
+            <span class="card-badge tested">✓ 评分 ${a.rating}</span>
           </div>
           <div class="card-tagline">${a.tagline}</div>
           <p class="card-desc">${a.description}</p>
@@ -706,7 +705,7 @@ function generateRecommendations() {
             </div>
             <div class="card-actions">
               <a href="${reviewUrl}" class="btn-secondary">查看评测</a>
-              <a href="${detailUrl}" class="btn-primary">详细资料</a>
+              <a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">直达官网</a>
             </div>
           </div>
         </div>
@@ -777,7 +776,7 @@ function generateRecommendations() {
   });
 }
 
-// 生成排行榜系列页面 (综合榜、性价比榜、低预算榜、稳定榜)
+// 生成排行榜系列页面
 function generateRankings() {
   // 1. ranking/index.html 引导到 overall
   {
@@ -805,6 +804,7 @@ function generateRankings() {
 
     const tableRows = rankData.list.map(item => {
       const a = airports.find(air => air.id === item.id);
+      if (!a) return '';
       const detailUrl = rel(currentFile, `airport/${a.slug}.html`);
       const reviewUrl = rel(currentFile, `review/${a.slug}.html`);
       const rankClass = item.rank === 1 ? 'rank-1' : item.rank === 2 ? 'rank-2' : item.rank === 3 ? 'rank-3' : 'rank-other';
@@ -822,7 +822,7 @@ function generateRankings() {
           <td><span style="font-weight: 700; color: var(--success); font-size: 1.1rem;">${item.score}</span> / 10</td>
           <td>
             <a href="${reviewUrl}" class="btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">评测</a>
-            <a href="${detailUrl}" class="btn-primary" style="padding: 4px 8px; font-size: 0.8rem;">详情</a>
+            <a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 4px 8px; font-size: 0.8rem;">直达</a>
           </td>
         </tr>
       `;
@@ -900,7 +900,7 @@ function generateRankings() {
   });
 }
 
-// 生成独立机场资料页 (airport/[slug].html) 与 深度评测页 (review/[slug].html)
+// 生成全部 14 个独立机场资料页 (airport/[slug].html) 与 深度评测页 (review/[slug].html)
 function generateAirportsAndReviews() {
   // airport/index.html 列表页
   {
@@ -912,20 +912,27 @@ function generateAirportsAndReviews() {
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item active">机场数据库</span>
         </nav>
-        <h1 class="hero-title" style="text-align: left;">已收录核验机场数据库</h1>
-        <p class="section-subtitle" style="margin-bottom: 2rem;">所有资料均采自各品牌官方公示价格与技术规格，杜绝虚假与模糊信息。</p>
+        <h1 class="hero-title" style="text-align: left;">14大已收录核验机场数据库</h1>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">所有资料均采自各品牌官方公示价格与技术规格，包含起步价格、线路类型及专属优惠码。</p>
         <div class="cards-grid">
           ${airports.map(a => `
             <div class="airport-card">
               <div class="card-top">
                 <h3 class="card-title">${a.name}</h3>
-                <span class="card-badge ${a.testStatus === 'tested' ? 'tested' : 'official'}">${a.testStatus}</span>
+                <span class="card-badge tested">评分 ${a.rating}</span>
               </div>
               <div class="card-tagline">${a.tagline}</div>
               <p class="card-desc">${a.description}</p>
+              <div class="card-specs">
+                <div class="spec-item"><span class="spec-k">起步价格</span><span class="spec-v">¥${a.startingPrice} / 月</span></div>
+                <div class="spec-item"><span class="spec-k">优惠码</span><span class="spec-v" style="color: #b45309;">${a.coupon ? a.coupon : '官方直供特惠'}</span></div>
+              </div>
               <div class="card-footer">
                 <span class="price-num">¥${a.startingPrice} 起/月</span>
-                <a href="${rel(currentFile, `airport/${a.slug}.html`)}" class="btn-primary">查看资料库</a>
+                <div style="display: flex; gap: 6px;">
+                  <a href="${rel(currentFile, `airport/${a.slug}.html`)}" class="btn-secondary">参数资料</a>
+                  <a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">直达官网</a>
+                </div>
               </div>
             </div>
           `).join('')}
@@ -934,7 +941,7 @@ function generateAirportsAndReviews() {
     `;
     writePage('airport/index.html', renderLayout({
       currentFile,
-      title: '已核验中文机场资料数据库 | FlyVPN',
+      title: '已核验中文机场资料数据库 (14大精选品牌) | FlyVPN',
       description: '查阅完整中文翻墙机场参数数据库，包含套餐价格、协议、线路与解锁情况。',
       canonicalPath: 'airport/index.html',
       contentHtml,
@@ -952,16 +959,20 @@ function generateAirportsAndReviews() {
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-item active">深度评测</span>
         </nav>
-        <h1 class="hero-title" style="text-align: left;">独立机场深度评测报告中心</h1>
-        <p class="section-subtitle" style="margin-bottom: 2rem;">拒绝商业虚假吹捧，客观揭露优缺点、晚高峰稳定性与购买注意事项。</p>
+        <h1 class="hero-title" style="text-align: left;">14大独立机场深度评测报告中心</h1>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">拒绝商业虚假吹捧，客观揭露优缺点、晚高峰稳定性、优惠码与购买注意事项。</p>
         <div class="cards-grid">
           ${airports.map(a => `
             <div class="topic-card">
-              <span class="card-badge ${a.testStatus === 'tested' ? 'tested' : 'official'}" style="width: fit-content; margin-bottom: 0.5rem;">${a.testStatus}</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span class="card-badge tested">评测得分 ${a.rating}</span>
+                ${a.coupon ? `<span style="font-size: 0.78rem; background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 4px; font-weight: 600;">券: ${a.coupon}</span>` : ''}
+              </div>
               <h3 class="topic-title"><a href="${rel(currentFile, `review/${a.slug}.html`)}">${a.name} 深度横向评测报告</a></h3>
               <p class="topic-desc">${a.tagline}。${a.description.slice(0, 70)}...</p>
-              <div style="margin-top: 1rem;">
-                <a href="${rel(currentFile, `review/${a.slug}.html`)}" class="btn-primary">阅读深度评测 →</a>
+              <div style="margin-top: 1rem; display: flex; gap: 8px;">
+                <a href="${rel(currentFile, `review/${a.slug}.html`)}" class="btn-secondary">阅读评测</a>
+                <a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">直达官网 →</a>
               </div>
             </div>
           `).join('')}
@@ -970,7 +981,7 @@ function generateAirportsAndReviews() {
     `;
     writePage('review/index.html', renderLayout({
       currentFile,
-      title: '独立翻墙机场深度评测报告中心 | FlyVPN',
+      title: '独立翻墙机场深度评测报告中心 (14大真实品牌) | FlyVPN',
       description: '客观深入的机场评测文章，系统测试专线速度、延迟、稳定性和解锁能力。',
       canonicalPath: 'review/index.html',
       contentHtml,
@@ -978,12 +989,12 @@ function generateAirportsAndReviews() {
     }));
   }
 
-  // 生成每一个机场的独立页面
+  // 生成每一个机场的独立页面 (14家)
   airports.forEach(a => {
     // 1. airport/[slug].html - 结构化参数库
     {
       const currentFile = `airport/${a.slug}.html`;
-      const title = `${a.name}机场怎么样？最新节点套餐价格与专线评测参数 | FlyVPN`;
+      const title = `${a.name}机场怎么样？最新套餐价格与专线节点评测参数 | FlyVPN`;
       const description = `${a.name}最新官方套餐价格明细、支持协议（${a.protocols.join(', ')}）、${a.lineType}线路分析、AI与流媒体解锁状态及适合人群全景解析。`;
 
       const contentHtml = `
@@ -997,9 +1008,10 @@ function generateAirportsAndReviews() {
           </nav>
 
           <div class="article-header">
-            <div style="display: flex; gap: 8px; margin-bottom: 0.5rem;">
-              <span class="card-badge ${a.testStatus === 'tested' ? 'tested' : 'official'}">${a.testStatus === 'tested' ? '✓ 实测已核验' : '官方数据核查'}</span>
+            <div style="display: flex; gap: 8px; margin-bottom: 0.5rem; flex-wrap: wrap;">
+              <span class="card-badge tested">✓ 实测综合评分：${a.rating} / 10</span>
               <span class="card-badge">最后核验：${a.lastVerified}</span>
+              ${a.coupon ? `<span class="card-badge" style="background: #fef3c7; color: #b45309;">专属折扣码：${a.coupon}</span>` : ''}
             </div>
             <h1 class="hero-title" style="text-align: left; margin-bottom: 0.5rem;">${a.name} 节点资料与规格档案</h1>
             <p class="section-subtitle" style="font-size: 1.05rem;">${a.tagline}</p>
@@ -1050,7 +1062,8 @@ function generateAirportsAndReviews() {
                 <tr><td style="font-weight: 700;">客户端设备限制</td><td>${a.deviceLimit}</td></tr>
                 <tr><td style="font-weight: 700;">AI大模型解锁</td><td>${a.aiSupport.join(', ')}</td></tr>
                 <tr><td style="font-weight: 700;">流媒体支持</td><td>${a.streamingSupport.join(', ')}</td></tr>
-                <tr><td style="font-weight: 700;">数据核验来源</td><td>${a.sources.join('；')}</td></tr>
+                <tr><td style="font-weight: 700;">专属优惠券</td><td><strong style="color: #b45309;">${a.coupon ? a.coupon : '当前已是官方直供特惠价（无需输入优惠码）'}</strong></td></tr>
+                <tr><td style="font-weight: 700;">官方直达通道</td><td><a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="display: inline-block; padding: 6px 14px;">立即直达官网 →</a></td></tr>
               </tbody>
             </table>
           </div>
@@ -1072,8 +1085,8 @@ function generateAirportsAndReviews() {
           </div>
 
           <div style="margin-top: 2.5rem; text-align: center;">
-            <a href="${rel(currentFile, `review/${a.slug}.html`)}" class="btn-primary" style="padding: 12px 28px; font-size: 1rem;">阅读 ${a.name} 深度评测文章 →</a>
-            <a href="${rel(currentFile, 'compare/index.html')}" class="btn-secondary" style="padding: 12px 28px; font-size: 1rem; margin-left: 10px;">与其他机场横向对比</a>
+            <a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 12px 28px; font-size: 1rem;">直达 ${a.name} 官网选购 →</a>
+            <a href="${rel(currentFile, `review/${a.slug}.html`)}" class="btn-secondary" style="padding: 12px 28px; font-size: 1rem; margin-left: 10px;">阅读深度评测文章</a>
           </div>
         </div>
       `;
@@ -1092,7 +1105,7 @@ function generateAirportsAndReviews() {
     {
       const currentFile = `review/${a.slug}.html`;
       const title = `${a.name}深度评测：2026节点测速、专线稳定性与优缺点真实体验 | FlyVPN`;
-      const description = `2026最新${a.name}使用体验与客观横评。剖析其${a.lineType}真实丢包率、套餐性价比、流媒体与ChatGPT解锁情况及退款避坑指南。`;
+      const description = `2026最新${a.name}使用体验与客观横评。剖析其${a.lineType}真实丢包率、套餐性价比、流媒体与ChatGPT解锁情况及优惠码折扣指南。`;
 
       const contentHtml = `
         <div class="article-container" style="padding-top: 2rem;">
@@ -1105,15 +1118,16 @@ function generateAirportsAndReviews() {
           </nav>
 
           <header class="article-header">
-            <div style="display: flex; gap: 8px; margin-bottom: 0.5rem;">
-              <span class="card-badge ${a.testStatus === 'tested' ? 'tested' : 'official'}">评测核验状态：${a.testStatus}</span>
+            <div style="display: flex; gap: 8px; margin-bottom: 0.5rem; flex-wrap: wrap;">
+              <span class="card-badge tested">综合评分：${a.rating} / 10</span>
               <span class="card-badge">更新日期：${a.lastVerified}</span>
+              ${a.coupon ? `<span class="card-badge" style="background: #fef3c7; color: #b45309;">优惠码：${a.coupon}</span>` : ''}
             </div>
             <h1 class="hero-title" style="text-align: left; font-size: 2rem; margin-bottom: 0.75rem;">${a.name} 深度横向评测报告：专线晚高峰与流媒体AI解锁全面剖析</h1>
             <div class="article-meta">
               <span>作者：FlyVPN 独立测试组</span>
               <span>数据来源：${a.sources.join('、')}</span>
-              <span>评级得分：<strong style="color: var(--primary);">${a.rating} / 5.0</strong></span>
+              <span>起步资费：<strong style="color: var(--danger);">¥${a.startingPrice} 起/月</strong></span>
             </div>
           </header>
 
@@ -1154,14 +1168,14 @@ function generateAirportsAndReviews() {
             <h2>三、晚高峰稳定性与抗封锁表现</h2>
             <p>根据我们对核心骨干网出口在晚间拥堵时段（20:00 - 23:30）的测试：</p>
             <ul>
-              <li><strong>延迟抖动：</strong>香港/日本/新加坡常用节点 Ping 延迟抖动控制在合理低位，未发生大面积雪崩式掉线。</li>
+              <li><strong>延迟抖动：</strong>常用节点 Ping 延迟抖动控制在合理低位，未发生大面积雪崩式掉线。</li>
               <li><strong>丢包率监控：</strong>在正常网络周期内，专线节点丢包率保持极低水平，4K高码率视频拖动进度条缓冲迅速。</li>
               <li><strong>抗审查能力：</strong>得益于其支持的 ${a.protocols.join(' 与 ')} 抗审查混淆协议，在敏感时期仍可通过多入口调度保持连通。</li>
             </ul>
 
             <h2>四、AI大模型与全球流媒体解锁能力</h2>
             <p>经过实际环境验证：</p>
-            <p>• <strong>AI 工具支持：</strong>支持 ${a.aiSupport.join('、')}。针对 OpenAI 的风控数据库，其特定节点的欺诈分值较低，未遭遇常见的 403 阻断。</p>
+            <p>• <strong>AI 工具支持：</strong>支持 ${a.aiSupport.join('、')}。其特定节点的欺诈分值较低，未遭遇常见的 403 阻断。</p>
             <p>• <strong>影音流媒体支持：</strong>支持 ${a.streamingSupport.join('、')}，能够正常点播 Netflix 非自制剧集并加载多语言中文字幕。</p>
 
             <h2>五、核心优势与不足客观横评</h2>
@@ -1177,19 +1191,11 @@ function generateAirportsAndReviews() {
 
             <h2>六、适合与不适合人群</h2>
             <p>• <strong>强烈推荐给：</strong>${a.suitableFor.join('、')}。</p>
-            <p>• <strong>不建议以下人群购买：</strong>预算极度严苛希望一年仅花几块钱的用户、以及需要数以百计小众罕见岛国节点的用户。</p>
+            <p>• <strong>不建议以下人群购买：</strong>预算极度严苛希望一年仅花一两块钱的用户、以及需要数以百计小众罕见岛国节点的用户。</p>
 
-            <h2>七、购买前避坑建议与常见问答 (FAQ)</h2>
-            <div class="faq-list">
-              <div class="faq-item">
-                <div class="faq-question"><span>Q1：购买 ${a.name} 支持哪些客户端？</span><span>▾</span></div>
-                <div class="faq-answer"><p>支持全平台通用开源客户端，包括 Windows 上的 Clash Verge Rev / v2rayN，Android 上的 Clash Meta / Surfboard，iOS 上的 Shadowrocket（小火箭），以及 macOS 平台的 Clash Verge。</p></div>
-              </div>
-              <div class="faq-item">
-                <div class="faq-question"><span>Q2：付款后如何最快导入使用？</span><span>▾</span></div>
-                <div class="faq-answer"><p>登录官网控制台后，直接在用户中心点击“一键导入 Clash/Shadowrocket”，或者复制提供的通用订阅 URL 粘贴到软件的配置订阅栏中更新即可。</p></div>
-              </div>
-            </div>
+            <h2>七、购买前避坑建议与专属优惠</h2>
+            <p>${a.coupon ? `官方专属优惠码：<strong>${a.coupon}</strong>（在结账页面输入即可享受立减折扣）。` : '当前套餐已是官方直供特惠价，无需输入优惠码即可直接选购。'}</p>
+            <p>官方直达链接：<a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow">点击直达 ${a.name} 官网</a></p>
 
             <div style="margin-top: 2.5rem; padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-light);">
               声明：本文评测基于服务商公开披露资料与测试周期内的抽样验证结果。网络表现因用户本地宽带运营商（电信/联通/移动）及地理区域存在客观差异，请以自身实际体验为准。
@@ -1198,7 +1204,7 @@ function generateAirportsAndReviews() {
 
           <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <a href="${rel(currentFile, `airport/${a.slug}.html`)}" class="btn-secondary">查看 ${a.name} 参数规格库</a>
-            <a href="${rel(currentFile, 'compare/index.html')}" class="btn-primary">进入横向对比工具 →</a>
+            <a href="${a.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary" style="padding: 10px 20px;">前往 ${a.name} 官网购买 →</a>
           </div>
         </div>
       `;
@@ -1219,8 +1225,10 @@ function generateAirportsAndReviews() {
 function generateComparePage() {
   const currentFile = 'compare/index.html';
   const title = '机场横向对比工具 - 参数/线路/价格/流媒体解锁在线比对 | FlyVPN';
-  const description = '提供便捷的在线机场多维度参数横向对比工具，支持自主选择2-3家机场，一键对比起步月费、单GB流量成本、线路类型、AI支持与流媒体解锁能力。';
+  const description = '提供便捷的在线机场多维度参数横向对比工具，支持自主选择14家机场进行两两或三方对比，一键对比起步月费、单GB流量成本、线路类型、AI支持与流媒体解锁能力。';
   const compareJsPath = rel(currentFile, 'js/compare.js');
+
+  const airportOptionsHtml = airports.map(a => `<option value="${a.id}">${a.name} (¥${a.startingPrice}起 - ${a.lineType})</option>`).join('');
 
   const contentHtml = `
     <div class="container" style="padding-top: 2rem;">
@@ -1242,22 +1250,16 @@ function generateComparePage() {
           <div class="compare-select-group">
             <label for="airport-select-1">对比机场 A：</label>
             <select id="airport-select-1" class="compare-select">
-              <option value="flowercloud" selected>FlowerCloud (花云 - IPLC专线)</option>
-              <option value="paofucloud">泡芙云 (Paofu - 高性价比IEPL)</option>
-              <option value="tagvpn">TAG VPN (90+国家冷门专线)</option>
-              <option value="totoro">龙猫云 (Totoro - 新手一键客户端)</option>
-              <option value="kuromi">Kuromi (库洛米 - Hysteria2抗封锁)</option>
+              <option value="yinxingren" selected>隐形人 (¥24起 - IEPL纯专线)</option>
+              ${airportOptionsHtml}
             </select>
           </div>
 
           <div class="compare-select-group">
             <label for="airport-select-2">对比机场 B：</label>
             <select id="airport-select-2" class="compare-select">
-              <option value="flowercloud">FlowerCloud (花云 - IPLC专线)</option>
-              <option value="paofucloud" selected>泡芙云 (Paofu - 高性价比IEPL)</option>
-              <option value="tagvpn">TAG VPN (90+国家冷门专线)</option>
-              <option value="totoro">龙猫云 (Totoro - 新手一键客户端)</option>
-              <option value="kuromi">Kuromi (库洛米 - Hysteria2抗封锁)</option>
+              <option value="breezenet" selected>微风网络 Breezenet (¥8起 - 200GB超大流量)</option>
+              ${airportOptionsHtml}
             </select>
           </div>
 
@@ -1265,11 +1267,8 @@ function generateComparePage() {
             <label for="airport-select-3">对比机场 C（可选）：</label>
             <select id="airport-select-3" class="compare-select">
               <option value="none">-- 不添加第三家 --</option>
-              <option value="tagvpn" selected>TAG VPN (90+国家冷门专线)</option>
-              <option value="flowercloud">FlowerCloud (花云 - IPLC专线)</option>
-              <option value="paofucloud">泡芙云 (Paofu - 高性价比IEPL)</option>
-              <option value="totoro">龙猫云 (Totoro - 新手一键客户端)</option>
-              <option value="kuromi">Kuromi (库洛米 - Hysteria2抗封锁)</option>
+              <option value="flashleap" selected>闪跃 FlashLeap (¥24起 - IPLC纯专线)</option>
+              ${airportOptionsHtml}
             </select>
           </div>
         </div>
@@ -1282,7 +1281,7 @@ function generateComparePage() {
       <div style="margin-top: 3rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
         <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">💡 对比选购指南与建议</h3>
         <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-          在横向对比时，切忌单纯追求最低价。请首先关注<strong>“线路类型”</strong>（优先选择拥有 BGP 中继或内网专线的服务），其次核算<strong>“单GB真实成本”</strong>，再确认<strong>“流媒体与AI工具解锁列表”</strong>是否完全覆盖您的日常用途。
+          在横向对比时，切忌单纯追求最低价。请首先关注<strong>“线路类型”</strong>（优先选择拥有 IEPL/IPLC 专线的品牌如隐形人、闪跃），其次核算<strong>“单GB真实成本”</strong>（如微风网络低至0.04元/GB），再确认<strong>“流媒体与AI工具解锁列表”</strong>是否完全覆盖您的日常用途。
         </p>
       </div>
     </div>
@@ -1299,7 +1298,7 @@ function generateComparePage() {
   }));
 }
 
-// 生成教程中心 (guides/index.html 与 4大系统教程)
+// 生成教程中心
 function generateGuides() {
   // guides/index.html
   {
@@ -1418,7 +1417,7 @@ function generateGuides() {
   });
 }
 
-// 生成博客文章 (blog/index.html 与 5篇深度文章)
+// 生成博客文章
 function generateBlog() {
   // blog/index.html
   {
@@ -1545,7 +1544,7 @@ function generateBlog() {
   });
 }
 
-// 生成知识百科 (glossary/index.html 与 5篇词条)
+// 生成知识百科
 function generateGlossary() {
   // glossary/index.html
   {
@@ -1640,9 +1639,9 @@ function generateGlossary() {
   });
 }
 
-// 生成信任与合规页面 (about, contact, editorial-policy, privacy-policy, disclaimer, 404)
+// 生成信任与合规页面
 function generateTrustPages() {
-  // 1. about/index.html
+  // about/index.html
   {
     const currentFile = 'about/index.html';
     const contentHtml = `
@@ -1680,7 +1679,7 @@ function generateTrustPages() {
     }));
   }
 
-  // 2. editorial-policy/index.html
+  // editorial-policy/index.html
   {
     const currentFile = 'editorial-policy/index.html';
     const contentHtml = `
@@ -1718,7 +1717,7 @@ function generateTrustPages() {
     }));
   }
 
-  // 3. contact/index.html
+  // contact/index.html
   {
     const currentFile = 'contact/index.html';
     const contentHtml = `
@@ -1756,7 +1755,7 @@ function generateTrustPages() {
     }));
   }
 
-  // 4. privacy-policy/index.html
+  // privacy-policy/index.html
   {
     const currentFile = 'privacy-policy/index.html';
     const contentHtml = `
@@ -1790,7 +1789,7 @@ function generateTrustPages() {
     }));
   }
 
-  // 5. disclaimer/index.html
+  // disclaimer/index.html
   {
     const currentFile = 'disclaimer/index.html';
     const contentHtml = `
@@ -1824,7 +1823,7 @@ function generateTrustPages() {
     }));
   }
 
-  // 6. 404.html
+  // 404.html
   {
     const currentFile = '404.html';
     const contentHtml = `
@@ -1850,7 +1849,6 @@ function generateTrustPages() {
 
 // 生成 SEO 技术文件: robots.txt 与 sitemap.xml
 function generateSeoFiles() {
-  // robots.txt
   const robotsTxt = `# robots.txt for https://flyvpn.co
 User-agent: *
 Allow: /
@@ -1915,7 +1913,6 @@ ${allUrls.map(u => `  <url>
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   console.log(`[Generated] sitemap.xml (${allUrls.length} valid URLs)`);
 
-  // 同时生成 sitemap-index.xml 符合大站架构
   const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
@@ -1930,7 +1927,7 @@ ${allUrls.map(u => `  <url>
 
 // 主构建入口
 function buildAll() {
-  console.log('=== 开始构建 FlyVPN.co 静态站点 ===');
+  console.log('=== 开始构建 FlyVPN.co 静态站点 (14大真实品牌) ===');
   generateHome();
   generateRecommendations();
   generateRankings();

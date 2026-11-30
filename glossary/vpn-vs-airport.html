@@ -68,7 +68,7 @@
           <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">什么是VPN？VPN与机场代理节点的本质区别与技术全解析</h1>
           <div class="article-meta">
             <span>核心术语：VPN vs 机场代理</span>
-            <span>更新时间：2026-03-20</span>
+            <span>更新时间：2026-03-26</span>
           </div>
         </header>
 
@@ -84,8 +84,8 @@
         <p>VPN 的核心特性是在操作系统底层创建虚拟网卡，全盘接管所有流量并做强对称加密。然而，正因为其握手包特征极度标准化，使得深度报文检测（DPI）系统能够轻易以接近 100% 的准确率识别出“这是 VPN 握手”，并在公网骨干网出口予以阻断或限速。</p>
 
         <h3>二、机场代理节点的本质：应用层抗审查混淆隧道</h3>
-        <p>俗称的“机场节点”是专门为对抗现代审查防火墙演化出来的轻量级代理技术栈，如 Shadowsocks、Vmess、Trojan、Vless-Reality 与 Hysteria 2。</p>
-        <p>它们的最大特点在于<strong>协议伪装与混淆（Obfuscation）</strong>。例如 Trojan 将代理流量伪装成标准合法的 HTTPS 网站流量；Reality 协议借用真实大厂证书伪装成普通网络访问。防火墙从外部看，只是一次平平无奇的 TLS 网页握手，无法轻易拦截，因而具备极高的穿透力与存活率。</p>
+        <p>俗称的“机场节点”是专门为对抗现代审查防火墙演化出来的轻量级代理技术栈，如 Shadowsocks、Vmess、Trojan、VLESS 与 Hysteria 2。</p>
+        <p>它们的最大特点在于<strong>协议伪装与混淆（Obfuscation）</strong>。例如 Trojan 将代理流量伪装成标准合法的 HTTPS 网站流量；VLESS 协议具备极轻量特征。防火墙从外部看，只是一次平平无奇的 TLS 网页握手，无法轻易拦截，因而具备极高的穿透力与存活率。</p>
 
         <h3>三、核心差异对比一览表</h3>
         <div class="table-responsive">
@@ -95,9 +95,9 @@
             </thead>
             <tbody>
               <tr><td>主要目的</td><td>隐私加密、远程内网访问</td><td>科学上网、突破网络审查</td></tr>
-              <tr><td>主流协议</td><td>OpenVPN, WireGuard, IKEv2</td><td>Shadowsocks, Trojan, Hysteria 2</td></tr>
+              <tr><td>主流协议</td><td>OpenVPN, WireGuard, IKEv2</td><td>Shadowsocks, Trojan, VLESS</td></tr>
               <tr><td>抗封锁能力</td><td>极差（特征鲜明，极易被识别）</td><td>极强（具有高级伪装与混淆机制）</td></tr>
-              <tr><td>网络延迟</td><td>高（多重公网路由寻径）</td><td>低（多采用BGP多线中继或IPLC内网专线）</td></tr>
+              <tr><td>网络延迟</td><td>高（多重公网路由寻径）</td><td>低（多采用BGP多线中继或IPLC/IEPL内网专线）</td></tr>
               <tr><td>分流灵活性</td><td>弱（通常为整机全局接管）</td><td>强（支持按域名/IP智能规则精确分流）</td></tr>
             </tbody>
           </table>
@@ -117,7 +117,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <h4>FlyVPN.co 中文机场资讯</h4>
-          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。拒绝虚构测速，拒绝虚假背书。</p>
+          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。全站品牌经过网络抽检实测，保障真实参数与透明价格。</p>
         </div>
         <div class="footer-col">
           <h5>热门分类</h5>

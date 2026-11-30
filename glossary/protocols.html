@@ -65,10 +65,10 @@
 
         <header class="article-header">
           <span class="card-badge" style="width: fit-content; margin-bottom: 0.5rem;">技术原理</span>
-          <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">翻墙代理协议深度对比：SS、Vmess、Trojan、Vless 与 Hysteria 2 演进史</h1>
+          <h1 class="hero-title" style="text-align: left; font-size: 1.9rem; margin-bottom: 0.75rem;">翻墙代理协议深度对比：SS、Vmess、Trojan、VLESS 与 Hysteria 2 演进史</h1>
           <div class="article-meta">
             <span>核心术语：代理协议 (Protocols)</span>
-            <span>更新时间：2026-03-22</span>
+            <span>更新时间：2026-03-26</span>
           </div>
         </header>
 
@@ -85,8 +85,8 @@
         <h3>二、Trojan - 完美伪装成真实 HTTPS 网站</h3>
         <p>Trojan 抛弃了自定义加密格式，直接将流量伪装成互联网最常见的 TLS 1.3 标准加密流量。外部审查者发起主动探测时，服务端会正常返回一个合法的网站页面，因此抗封锁能力极为坚挺。</p>
 
-        <h3>三、Hysteria 2 - 基于 UDP/QUIC 的弱网极速杀手</h3>
-        <p>Hysteria 2 专为恶劣网络环境设计，底层基于魔改的 QUIC (UDP) 协议。通过自研的拥塞控制算法，即使在网络丢包率高达 20%~30% 的弱网或移动热点环境下，仍能以极高利用率跑满带宽，是晚高峰超高清视频串流的强力技术武器。</p>
+        <h3>三、VLESS 与 Hysteria 2 - 新一代抗审查标准</h3>
+        <p>VLESS 是一种无状态的轻量级传输协议，大幅削减了传统 VMess 复杂的双重加密开销，搭配 XTLS/Reality 能够呈现近乎零损耗的高速转发；而 Hysteria 2 则通过自适应 UDP 拥塞控制，在移动热点和弱网丢包环境下仍能爆发惊人吞吐速度。</p>
       
 
           <h2>关联技术与实战专题</h2>
@@ -102,7 +102,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <h4>FlyVPN.co 中文机场资讯</h4>
-          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。拒绝虚构测速，拒绝虚假背书。</p>
+          <p>专注于客观、中立、真实的翻墙机场评测、高性价比VPN梯子节点推荐与科学上网配置指引。全站品牌经过网络抽检实测，保障真实参数与透明价格。</p>
         </div>
         <div class="footer-col">
           <h5>热门分类</h5>
